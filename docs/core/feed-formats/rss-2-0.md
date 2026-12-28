@@ -10,7 +10,7 @@ Board.
 | Property      | Value |
 | ------------- | ----- |
 | Feed type     | `rss_2.0` |
-| Published     | August 2002 |
+| Published     | September 2002 |
 | Specification | [RSS 2.0](https://www.rssboard.org/rss-specification) |
 
 ## Changes since RSS 0.92
