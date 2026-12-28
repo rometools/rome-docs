@@ -2,7 +2,7 @@
 
 ROME uses plugins for almost everything it does. Feed parsers, feed generators, converters and
 module parsers and generators are all plugins. They are declared in `rome.properties` files
-and loaded when ROME starts.
+and loaded on first use.
 
 You can use the same mechanism to:
 

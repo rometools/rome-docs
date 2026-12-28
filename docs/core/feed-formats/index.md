@@ -15,16 +15,14 @@ don't apply when reading feeds.
 
 ## Overview
 
-| Format                  | Feed type                | Length limits | Entries |
-| ----------------------- | ------------------------ | ------------- | ------- |
-| [RSS 0.90](rss-0-90.md) | `rss_0.9`                | Yes           | 1–15    |
-| [RSS 0.91](rss-0-91.md) | `rss_0.91N`, `rss_0.91U` | Yes           | 1–15    |
-| [RSS 0.92](rss-0-92.md) | `rss_0.92`               | No            | Any     |
-| [RSS 0.93](rss-0-93.md) | `rss_0.93`               | No            | Any     |
-| [RSS 0.94](rss-0-94.md) | `rss_0.94`               | No            | Any     |
-| [RSS 1.0](rss-1-0.md)   | `rss_1.0`                | No            | Any     |
-| [RSS 2.0](rss-2-0.md)   | `rss_2.0`                | No            | Any     |
-| [Atom 0.3](atom-0-3.md) | `atom_0.3`               | No            | Any     |
-| [Atom 1.0](atom-1-0.md) | `atom_1.0`               | No            | Any     |
-
-Elements that a format doesn't support are omitted without an error.
+| Format                  | Feed type                |
+| ----------------------- | ------------------------ |
+| [RSS 0.90](rss-0-90.md) | `rss_0.9`                |
+| [RSS 0.91](rss-0-91.md) | `rss_0.91N`, `rss_0.91U` |
+| [RSS 0.92](rss-0-92.md) | `rss_0.92`               |
+| [RSS 0.93](rss-0-93.md) | `rss_0.93`               |
+| [RSS 0.94](rss-0-94.md) | `rss_0.94`               |
+| [RSS 1.0](rss-1-0.md)   | `rss_1.0`                |
+| [RSS 2.0](rss-2-0.md)   | `rss_2.0`                |
+| [Atom 0.3](atom-0-3.md) | `atom_0.3`               |
+| [Atom 1.0](atom-1-0.md) | `atom_1.0`               |

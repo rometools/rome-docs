@@ -262,6 +262,14 @@ Issues that only affect certain versions of a format are listed under the respec
     - **Cause:** Only the entry falls back to the link.
     - **Workaround:** Always set the identifier with `SyndEntry.setUri`.
 
+??? bug "Missing entries are not reported"
+
+    The specification requires at least one entry. ROME writes the feed without an error if it has
+    none.
+
+    - **Location:** `RSS10Generator.java:128`
+    - **Workaround:** Make sure that the feed has at least one entry.
+
 ??? bug "Missing identifier of the channel is not reported"
 
     The specification requires the attribute `rdf:about` for the channel. ROME writes the feed

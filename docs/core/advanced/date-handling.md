@@ -151,8 +151,9 @@ Notes:
   feed, `dc:date` is ignored by default.
 - In RSS 2.0, the channel `pubDate` wins over a channel `dc:date`, but an item `dc:date` wins
   over the item `pubDate`.
-- `lastBuildDate`, the item `expirationDate` (RSS 0.93 and 0.94) and the other Atom 0.3 dates
-  are available only in the [WireFeed](../read-feeds.md#format-specific-data).
+- `lastBuildDate` is only used for `publishedDate` if the channel has no `pubDate`. Otherwise, it is
+  available only in the [WireFeed](../read-feeds.md#format-specific-data), like the item
+  `expirationDate` (RSS 0.93 and 0.94) and the other Atom 0.3 dates.
 - An Atom 1.0 feed's `updated` becomes `publishedDate`, although it is the time of the last
   change, not of publication.
 

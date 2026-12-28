@@ -55,8 +55,8 @@ The following elements are often missing:
   publication date of the entries. Many Atom entries only contain the date of the last change,
   which isn't written to RSS, see
   [FAQ](../help/faq.md#date-missing-after-converting-atom-to-rss).
-- **RSS to Atom:** The ID and the date of the feed as well as the dates and authors of the entries.
-  ROME doesn't check Atom feeds and writes an invalid feed without an error.
+- **RSS to Atom:** The ID and the date of the feed as well as the IDs, links, dates and authors of
+  the entries. ROME doesn't check Atom feeds and writes an invalid feed without an error.
 
 === "Atom to RSS"
 
@@ -105,7 +105,9 @@ The following elements are often missing:
     import com.rometools.rome.io.XmlReader;
 
     import java.io.File;
+    import java.nio.charset.StandardCharsets;
     import java.util.Date;
+    import java.util.UUID;
 
     public class ConvertRssToAtom {
 
@@ -122,8 +124,18 @@ The following elements are often missing:
                     feed.setPublishedDate(new Date());
                 }
 
-                // Atom requires a date and an author for each entry
+                // Atom requires an ID, a link, a date and an author for each entry
                 for (SyndEntry entry : feed.getEntries()) {
+                    if (entry.getUri() == null) {
+                        // the same text always results in the same ID
+                        String text = entry.getDescription() == null
+                                ? entry.getTitle() : entry.getDescription().getValue();
+                        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+                        entry.setUri("urn:uuid:" + UUID.nameUUIDFromBytes(bytes));
+                    }
+                    if (entry.getLink() == null) {
+                        entry.setLink(feed.getLink());
+                    }
                     if (entry.getPublishedDate() == null) {
                         entry.setPublishedDate(feed.getPublishedDate());
                     }

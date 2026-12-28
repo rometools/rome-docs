@@ -94,9 +94,9 @@ feeds share the same objects, and a change to an entry affects both feeds.
 ## Source of entries
 
 `setSource` specifies which feed an entry comes from. ROME writes this information as `source` in
-RSS 2.0 and Atom 1.0.
+RSS 0.92 to 0.94, RSS 2.0 and Atom 1.0.
 
-- **RSS 2.0:** The title and the URI of the feed are written. Because RSS expects the URL of the
+- **RSS:** The title and the URI of the feed are written. Because RSS expects the URL of the
   feed, the example sets the URI to the address from which the feed was downloaded.
 - **Atom 1.0:** The metadata of the feed is written, including its ID. To keep the original ID, only
   call `setUri` if the feed has no URI.
