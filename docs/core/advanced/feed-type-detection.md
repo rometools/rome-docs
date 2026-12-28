@@ -1,40 +1,41 @@
 # Feed type detection
 
-Every feed format ROME supports is identified by a **feed type** string such as `rss_2.0` or `atom_1.0`. The feed type of a parsed feed is available as `SyndFeed.getFeedType()` / `WireFeed.getFeedType()`, and setting it on a `SyndFeed` selects the format that `SyndFeedOutput` generates.
+Each format has a feed type, for example `rss_2.0` or `atom_1.0`. When reading a feed, ROME detects
+the feed type and returns it with `getFeedType`. When writing a feed, `setFeedType` selects the
+format.
 
-The feed types of the core library are listed under [Feed formats](../feed-formats/index.md).
+The feed types of all formats are listed under [Feed formats](../feed-formats/index.md) and [OPML
+formats](../../opml/formats/index.md).
 
-## Feed types added by other artifacts
+## Detection rules
 
-Other ROME artifacts register additional feed types through their own `rome.properties` files:
+Each feed type has a parser. ROME uses the first parser that accepts the feed, see [Plugin
+mechanism](plugin-mechanism.md#parsers-first-match-wins). The parsers accept the following feeds:
 
-| Feed type | Artifact | Format | Parse | Generate / convert |
-| --- | --- | --- | --- | --- |
-| `rss_2.0yahoo` | `rome-modules` | RSS 2.0 with the default namespace `urn:yahoo:yn` (used by Yahoo video search results) | yes, reported as `rss_2.0` | – |
-| `opml_1.0` | `rome-opml` | OPML 1.0 | yes | yes |
-| `opml_1.1` | `rome-opml` | OPML 1.1 | yes | convert only (no generator) |
-| `opml_2.0` | `rome-opml` | OPML 2.0 | yes | yes |
+| Feed type    | Root element | Further conditions |
+| ------------ | ------------ | ------------------ |
+| `rss_0.9`    | `rdf:RDF`    | Declares the namespace `http://my.netscape.com/rdf/simple/0.9/` |
+| `rss_0.91N`  | `rss`        | `version` is `0.91`, with the DOCTYPE of Netscape |
+| `rss_0.91U`  | `rss`        | `version` is `0.91`, without the DOCTYPE of Netscape |
+| `rss_0.92`   | `rss`        | `version` is `0.92` |
+| `rss_0.93`   | `rss`        | `version` is `0.93` |
+| `rss_0.94`   | `rss`        | `version` is `0.94` |
+| `rss_1.0`    | `rdf:RDF`    | Contains `channel` in the namespace `http://purl.org/rss/1.0/` |
+| `rss_2.0`    | `rss`        | `version` starts with `2.0` or is missing |
+| `rss_2.0wNS` | `rss`        | Like `rss_2.0`, but in the namespace `http://backend.userland.com/rss2` |
+| `atom_0.3`   | Any          | In the namespace `http://purl.org/atom/ns#` |
+| `atom_1.0`   | Any          | In the namespace `http://www.w3.org/2005/Atom` |
 
-See [OPML](../../opml/index.md) for working with OPML documents.
+If no parser accepts the feed, for example because it is an HTML page or has an unknown version,
+ROME throws an `IllegalArgumentException` with the message `Invalid document`.
 
-## How the format of a document is detected
+## RSS 2.0 with namespace
 
-ROME uses the first registered parser that accepts the document, see [How plugins are selected](plugin-mechanism.md#parsers-first-match-wins). The core parsers recognize their formats as follows:
+The feed type `rss_2.0wNS` is only used internally to read RSS 2.0 feeds whose elements are in a
+namespace. For these feeds, `getFeedType` returns `rss_2.0`. Feeds with an unknown default namespace
+can't be read, see [Known issues](../../help/known-issues.md#rss).
 
-| Feed type | Detection rule |
-| --- | --- |
-| `rss_0.9` | Root element in the RDF namespace (`rdf:RDF`) that declares the RSS 0.90 namespace `http://my.netscape.com/rdf/simple/0.9/`. |
-| `rss_1.0` | Root element in the RDF namespace with a `channel` child in the RSS 1.0 namespace `http://purl.org/rss/1.0/`. |
-| `rss_0.91N` | Root element `rss` with `version="0.91"` **and** the Netscape `DOCTYPE` (`-//Netscape Communications//DTD RSS 0.91//EN`). |
-| `rss_0.91U` | Root element `rss` with `version="0.91"`, but without the Netscape `DOCTYPE`. |
-| `rss_0.92` | Root element `rss` with `version="0.92"`. |
-| `rss_0.93` | Root element `rss` with `version="0.93"`. |
-| `rss_0.94` | Root element `rss` with `version="0.94"`. |
-| `rss_2.0wNS` | Root element `rss` in the namespace `http://backend.userland.com/rss2`, otherwise like `rss_2.0`. |
-| `rss_2.0` | Root element `rss` whose `version` attribute starts with `2.0`, or which has no `version` attribute at all. |
-| `atom_1.0` | Root element in the Atom 1.0 namespace `http://www.w3.org/2005/Atom`. |
-| `atom_0.3` | Root element in the Atom 0.3 namespace `http://purl.org/atom/ns#`. |
-
-`rss_2.0wNS` is a "phantom" type: the parser only exists to read RSS 2.0 documents that put their elements into a namespace. After parsing, it sets the feed type to `rss_2.0`, so such feeds are converted and generated like any other RSS 2.0 feed. It matters only for modules: by default, only the parsers for Dublin Core and, with `rome-modules`, [Media RSS](../../modules/media-rss.md) are registered for `rss_2.0wNS`. The data of all other modules is only available as [foreign markup](../read-feeds.md#foreign-markup). To use them for such documents, [register their parsers](plugin-mechanism.md#property-keys) for `rss_2.0wNS` as well.
-
-Documents that match none of the parsers are rejected with `IllegalArgumentException: Invalid document`. This happens, for example, for HTML pages or for RSS documents with an unknown version such as `version="3.0"`.
+By default, only the modules [Dublin Core](../../modules/dublin-core.md) and [Media
+RSS](../../modules/media-rss.md) are read in these feeds. The elements of other modules are
+available as [foreign markup](../read-feeds.md#foreign-markup). To read them with the modules,
+[register their parsers](plugin-mechanism.md#property-keys) for `rss_2.0wNS`.
