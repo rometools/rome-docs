@@ -37,6 +37,9 @@ The specification requires the following:
 
 ## Example
 
+ROME reads the element `ownerId`, but doesn't write it, see
+[Known issues](../../help/known-issues.md#opml-2-0).
+
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">

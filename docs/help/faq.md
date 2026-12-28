@@ -40,7 +40,8 @@ icon: lucide/circle-question-mark
 
     For extensions such as the iTunes tags, use the [modules](../modules/index.md). For elements
     of the feed format itself, use the
-    [original feed](../core/read-feeds.md#format-specific-data).
+    [original feed](../core/read-feeds.md#format-specific-data). Elements of extensions without a
+    module are available as [foreign markup](../core/advanced/common-classes.md#foreign-markup).
 
 ??? question "How do I read a feed from the web?"
 

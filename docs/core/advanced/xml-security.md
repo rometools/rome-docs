@@ -90,4 +90,4 @@ ROME only parses the document you give it. When your application fetches feeds f
 - **Limit the size of the response.** ROME builds the complete document tree in memory. Reject or truncate responses above a sensible limit (a few megabytes are plenty for feeds) before you hand the stream to ROME.
 - **Prevent SSRF.** If users can submit feed URLs, make sure they cannot point your server to internal addresses (`localhost`, private networks, cloud metadata endpoints), also after redirects.
 - **Sanitize content.** Titles, descriptions and contents can contain arbitrary HTML and JavaScript. Sanitize them before rendering them in a web page.
-- **Mind the XML healer.** The healer (`setXmlHealerOn`, enabled by default) only rewrites the character stream (leading whitespace and comments, HTML entities); it does not weaken the parser configuration.
+- **Mind the XML healer.** The healer (`setXmlHealerOn`, enabled by default) only rewrites the character stream (leading whitespace and comments, unescaped `&` characters, HTML entities); it does not weaken the parser configuration.

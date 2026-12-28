@@ -73,7 +73,8 @@ In addition to the elements of the format, the example contains the elements of 
 with `SyndFeed` and `SyndEntry`.
 
 The format also has the optional elements `image` and `textinput`. Don't use them, because ROME
-writes them without the required attributes `rdf:about` and `rdf:resource`.
+writes them without the required attributes `rdf:about` and `rdf:resource`, and `textinput` also with
+the wrong name `textInput`.
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>

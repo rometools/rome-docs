@@ -301,7 +301,7 @@ The following exceptions can occur when reading a feed:
 | Exception                  | Cause |
 | -------------------------- | ----- |
 | `IOException`              | The file or stream can't be read, or its encoding isn't supported. |
-| `ParsingFeedException`     | The feed is empty, isn't valid XML or contains a DOCTYPE declaration. `getLineNumber` and `getColumnNumber` return the position of the error, or `-1` if it is unknown. |
+| `ParsingFeedException`     | The feed is empty, isn't valid XML, contains a DOCTYPE declaration or declares [too many namespaces](advanced/xml-security.md#configuring-the-namespace-limit). `getLineNumber` and `getColumnNumber` return the position of the error, or `-1` if it is unknown. |
 | `IllegalArgumentException` | The document is valid XML, but not a supported feed, for example an HTML page. |
 
 `ParsingFeedException` is a subclass of `FeedException`. `IllegalArgumentException` is

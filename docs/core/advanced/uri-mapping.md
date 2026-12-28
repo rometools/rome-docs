@@ -119,7 +119,7 @@ The rule for RSS 2.0 links exists because many RSS 2.0 feeds have a permalink gu
 | RSS 0.92 | not written (no element for it) |
 | RSS 0.93 | not written (no element for it) |
 | RSS 0.94 | not written |
-| RSS 1.0 | the item's `rdf:about`; if `uri` is `null`, the item `link` is used |
+| RSS 1.0 | the item's `rdf:about`; if `uri` is `null`, the item `link` is used, but the [list of entries has no identifier](../../help/known-issues.md#rss-1-0) |
 | RSS 2.0 | `<guid isPermaLink="false">` with the `uri`; if `uri` is `null`, `<guid>` with the `link` (a permalink) |
 | Atom 0.3 | the entry `id`; nothing if `uri` is `null` |
 | Atom 1.0 | the entry `id`; nothing if `uri` is `null` |
