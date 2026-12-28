@@ -6,9 +6,8 @@ icon: lucide/download
 
 ## Prerequisites
 
-ROME requires Java 8 or higher and an [SLF4J](https://www.slf4j.org/) provider such as Logback,
-which must be installed separately. Without a provider, ROME still works,
-but its log output is discarded and SLF4J prints a warning.
+ROME requires Java 8 or higher. We also recommend installing an [SLF4J 2](https://www.slf4j.org/)
+provider such as Logback. Without one, SLF4J prints a warning and ROME's log output is discarded.
 
 ## Install from Maven Central
 
