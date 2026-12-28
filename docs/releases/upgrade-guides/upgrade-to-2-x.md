@@ -45,7 +45,7 @@ Download the feed with an HTTP client and pass the response to `XmlReader`, see
 
 | Version | Change |
 | ------- | ------ |
-| 2.0.0   | **Atom 1.0:** `SyndFeed.getLink` returns the address of the feed instead of the website if the feed contains a link with `rel="self"`, see [Known issues](../../help/known-issues.md#feeds). |
+| 2.0.0   | **Atom 1.0:** `SyndFeed.getLink` returns the address of the feed instead of the website if the feed contains a link with `rel="self"`, see [Known issues](../../help/known-issues.md#atom-1-0). |
 | 2.0.0   | **RSS:** The `length` of enclosures is also written if it is `0`. |
 | 2.0.0   | **Media RSS:** Spaces in the URLs of contents are replaced by `%20` instead of `+`. |
 | 2.1.2   | Feeds with more than 100 namespaces are rejected, see [XML security](../../core/advanced/xml-security.md#configuring-the-namespace-limit). |

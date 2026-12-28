@@ -50,7 +50,7 @@ ROME writes the data of a `SyndEntry` to the following elements:
 | Full text                    | `setContents`      | `content:encoded` |
 | Publication date             | `setPublishedDate` | `pubDate` |
 | Author (name)                | `setAuthor`        | `dc:creator` |
-| Author (email address)       | `setAuthors`       | `author`, only the first author, see [Known issues](../../help/known-issues.md#feeds) |
+| Author (email address)       | `setAuthors`       | `author`, only the first author, see [Known issues](../../help/known-issues.md#rss-2-0) |
 | Categories                   | `setCategories`    | `category` |
 | Attached files               | `setEnclosures`    | `enclosure` |
 

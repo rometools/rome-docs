@@ -102,7 +102,7 @@ RSS 2.0 and Atom 1.0.
   call `setUri` if the feed has no URI.
 
 Only set the source on copied entries. Otherwise, the feed and its entries refer to each other, see
-[Known issues](../help/known-issues.md#feeds).
+[Known issues](../help/known-issues.md#atom-1-0).
 
 ## Duplicates
 

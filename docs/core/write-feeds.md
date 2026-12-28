@@ -244,7 +244,7 @@ instead.
 | Method         | Output                 | Typical use case |
 | -------------- | ---------------------- | ---------------- |
 | `output`       | `java.io.Writer`       | The feed is written to a file or an HTTP response. ROME doesn't close the `Writer`. |
-| `output`       | `java.io.File`         | The feed is written to a local file. Prefer a `Writer`, because ROME ignores the declared encoding when writing to a `File`, see [Known issues](../help/known-issues.md#feeds). |
+| `output`       | `java.io.File`         | The feed is written to a local file. Prefer a `Writer`, because ROME ignores the declared encoding when writing to a `File`, see [Known issues](../help/known-issues.md#general). |
 | `outputString` | `java.lang.String`     | The feed is returned by a web framework such as Spring, stored in a database or logged. |
 | `outputW3CDom` | `org.w3c.dom.Document` | The feed is processed further with the XML tools of the JDK. |
 | `outputJDom`   | `org.jdom2.Document`   | The feed is modified with JDOM before writing it. |
