@@ -14,4 +14,4 @@ The core library `rome` reads, writes and converts RSS and Atom feeds.
 | [Convert feeds](convert-feeds.md)     | Convert feeds from one format to another         |
 | [Aggregate feeds](aggregate-feeds.md) | Combine the entries of several feeds             |
 | [Feed formats](feed-formats/index.md) | Required elements and constraints of each format |
-| [Advanced](advanced/index.md)         | How ROME works internally and how to extend it   |
+| [Advanced](advanced/index.md)         | Details, internals, plugins and environments     |

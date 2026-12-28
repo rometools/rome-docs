@@ -33,17 +33,25 @@ nav = [
     ] },
     { "Advanced" = [
       "core/advanced/index.md",
-      { "Architecture" = "core/advanced/architecture.md" },
-      { "Bean utilities" = "core/advanced/bean-utilities.md" },
-      { "Common classes" = "core/advanced/common-classes.md" },
-      { "Date handling" = "core/advanced/date-handling.md" },
-      { "Encoding detection" = "core/advanced/encoding-detection.md" },
-      { "Feed type detection" = "core/advanced/feed-type-detection.md" },
-      { "Java modules" = "core/advanced/java-modules.md" },
-      { "OSGi" = "core/advanced/osgi.md" },
-      { "Plugin mechanism" = "core/advanced/plugin-mechanism.md" },
-      { "URI mapping" = "core/advanced/uri-mapping.md" },
-      { "XML security" = "core/advanced/xml-security.md" },
+      { "Reading and writing" = [
+        { "Date handling" = "core/advanced/date-handling.md" },
+        { "Encoding detection" = "core/advanced/encoding-detection.md" },
+        { "Feed type detection" = "core/advanced/feed-type-detection.md" },
+        { "URI mapping" = "core/advanced/uri-mapping.md" },
+        { "XML security" = "core/advanced/xml-security.md" },
+      ] },
+      { "How ROME works" = [
+        { "Architecture" = "core/advanced/architecture.md" },
+        { "Common classes" = "core/advanced/common-classes.md" },
+      ] },
+      { "Extending ROME" = [
+        { "Bean utilities" = "core/advanced/bean-utilities.md" },
+        { "Plugin mechanism" = "core/advanced/plugin-mechanism.md" },
+      ] },
+      { "Runtime environments" = [
+        { "Java modules" = "core/advanced/java-modules.md" },
+        { "OSGi" = "core/advanced/osgi.md" },
+      ] },
     ] },
   ] },
   { "Modules" = [
