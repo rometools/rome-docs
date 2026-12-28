@@ -117,10 +117,11 @@ Issues that only affect certain versions of a format are listed under the respec
 
 ??? bug "Entries without author get an empty name"
 
-    If no author is set, entries are written with `<author><name /></author>`.
+    If no author is set for an entry, it is written with `<author><name /></author>`, even if the feed
+    has an author.
 
     - **Location:** `ConverterForAtom03.java:504` and `ConverterForAtom10.java:575`
-    - **Workaround:** Always set an author.
+    - **Workaround:** Always set the author of the entry.
 
 ??? bug "Required elements are not checked"
 
@@ -134,6 +135,16 @@ Issues that only affect certain versions of a format are listed under the respec
     - **GitHub issue:** [#112](https://github.com/rometools/rome/issues/112) (closed)
     - **Workaround:** Make sure that all required elements are set. They are listed on the pages
       [Atom 0.3](../core/feed-formats/atom-0-3.md) and [Atom 1.0](../core/feed-formats/atom-1-0.md).
+
+### Atom 0.3 { #atom-0-3 }
+
+??? bug "Links are written without type"
+
+    The specification requires the attribute `type` for links. Links set with `SyndFeed.setLink` or
+    `SyndEntry.setLink` are written without it.
+
+    - **Location:** `ConverterForAtom03.java:341-344` and `ConverterForAtom03.java:457-460`
+    - **Workaround:** Use `setLinks` and set the type with `SyndLink.setType`.
 
 ### Atom 1.0 { #atom-1-0 }
 
@@ -159,6 +170,16 @@ Issues that only affect certain versions of a format are listed under the respec
     - **Workaround:** Copy the entry with `clone` before setting the source, as shown in
       [Aggregate feeds](../core/aggregate-feeds.md).
 
+??? bug "Label of feed categories is not written"
+
+    The label set with `SyndCategory.setLabel` is missing in the categories of the feed. The categories
+    of the entries are not affected.
+
+    - **Location:** `SyndFeedImpl.java:693`
+    - **Cause:** The categories of the feed are stored in the Dublin Core module, which has no labels.
+    - **Workaround:** Convert the feed with `createWireFeed` and set the label with `Category.setLabel`,
+      see [Format-specific data](../core/write-feeds.md#format-specific-data).
+
 ??? bug "Link of the feed points to the feed instead of the website"
 
     If an Atom feed contains a link with `rel="self"`, `SyndFeed.getLink` returns this link instead
@@ -171,6 +192,14 @@ Issues that only affect certain versions of a format are listed under the respec
       address with `SyndFeed.setLink`.
 
 ## RSS
+
+??? bug "Element textinput is written with the wrong name"
+
+    In RSS 0.90 and RSS 1.0, the element is called `textinput`, but ROME writes `textInput`. The feed is
+    therefore invalid, and ROME doesn't read the element either.
+
+    - **Location:** `RSS090Generator.java:175`, also used for RSS 1.0
+    - **Workaround:** Don't set a `TextInput` for these formats.
 
 ??? bug "Feeds with an unknown default namespace can't be read"
 
@@ -224,6 +253,15 @@ Issues that only affect certain versions of a format are listed under the respec
 
 ### RSS 1.0 { #rss-1-0 }
 
+??? bug "Identifiers of entries are missing in the list of entries"
+
+    If no identifier is set for an entry, `rdf:li` is written without the attribute `rdf:resource`. The
+    entry itself contains its link as identifier.
+
+    - **Location:** `RSS10Generator.java:67-71`
+    - **Cause:** Only the entry falls back to the link.
+    - **Workaround:** Always set the identifier with `SyndEntry.setUri`.
+
 ??? bug "Missing identifier of the channel is not reported"
 
     The specification requires the attribute `rdf:about` for the channel. ROME writes the feed
@@ -231,6 +269,14 @@ Issues that only affect certain versions of a format are listed under the respec
 
     - **Location:** `RSS10Generator.java:107-109`
     - **Workaround:** Set the identifier with `SyndFeed.setUri` or `Channel.setUri`.
+
+??? bug "Required attributes of image and textinput are not written"
+
+    The specification requires the attribute `rdf:about` for `image` and `textinput`, and a reference to
+    both with `rdf:resource` in the channel. ROME writes neither.
+
+    - **Location:** `RSS090Generator.java:148-186`, also used for RSS 1.0
+    - **Workaround:** Don't set an image or a `TextInput` for this format.
 
 ### RSS 2.0 { #rss-2-0 }
 
