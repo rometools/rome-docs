@@ -26,6 +26,9 @@ icon: lucide/circle-question-mark
     pass the header `Content-Type` for feeds from the web, see
     [Read feeds](../core/read-feeds.md#from-web).
 
+    If special characters are still replaced by `�`, the feed may not specify an encoding, see
+    [Feeds without encoding are read as US-ASCII](known-issues.md#feeds-without-encoding-are-read-as-us-ascii).
+
 ??? question "Why is a date null?"
 
     Either the date is missing in the feed or ROME doesn't know its format. You can add further
