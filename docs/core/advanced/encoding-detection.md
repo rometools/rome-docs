@@ -49,26 +49,33 @@ and [XML on the Web Has Failed](https://www.xml.com/pub/a/2004/07/21/dive.html).
 === "HTTP"
 
     ``` java
-    import java.io.InputStream;
-    import java.net.URI;
-    import java.net.URLConnection;
-
     import com.rometools.rome.feed.synd.SyndFeed;
     import com.rometools.rome.io.SyndFeedInput;
     import com.rometools.rome.io.XmlReader;
 
-    public class EncFetch {
+    import java.io.InputStream;
+    import java.net.URI;
+    import java.net.URL;
+    import java.net.URLConnection;
 
-        public static SyndFeed fetch(String feedUrl) throws Exception {
-            URLConnection connection = new URI(feedUrl).toURL().openConnection();
+    public class DetectEncodingFromWeb {
+
+        public static void main(String[] args) throws Exception {
+            URL url = new URI("https://example.org/feed.xml").toURL();
+            URLConnection connection = url.openConnection();
             connection.setRequestProperty("Accept",
                     "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8");
-            try (InputStream in = connection.getInputStream();
-                    XmlReader reader = new XmlReader(in, connection.getContentType(), true, "UTF-8")) {
+            InputStream inputStream = connection.getInputStream();
+            String contentType = connection.getContentType();
+
+            try (XmlReader reader = new XmlReader(inputStream, contentType, true, "UTF-8")) {
+                SyndFeed feed = new SyndFeedInput().build(reader);
+
                 System.out.println("Detected encoding: " + reader.getEncoding());
-                return new SyndFeedInput().build(reader);
+                System.out.println(feed.getTitle());
             }
         }
+
     }
     ```
 
