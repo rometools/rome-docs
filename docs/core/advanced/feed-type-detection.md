@@ -4,13 +4,14 @@ Each format has a feed type, for example `rss_2.0` or `atom_1.0`. When reading a
 the feed type and returns it with `getFeedType`. When writing a feed, `setFeedType` selects the
 format.
 
-The feed types of all formats are listed under [Feed formats](../feed-formats/index.md) and [OPML
-formats](../../opml/formats/index.md).
+The feed types of all formats are listed under [Feed formats](../feed-formats/index.md) and
+[OPML formats](../../opml/formats/index.md).
 
 ## Detection rules
 
-Each feed type has a parser. ROME uses the first parser that accepts the feed, see [Plugin
-mechanism](plugin-mechanism.md#parsers-first-match-wins). The parsers accept the following feeds:
+Each feed type has a parser. ROME uses the first parser that accepts the feed, see
+[Plugin mechanism](plugin-mechanism.md#parsers-first-match-wins). The parsers accept the following
+feeds:
 
 | Feed type    | Root element | Further conditions |
 | ------------ | ------------ | ------------------ |
@@ -35,7 +36,7 @@ The feed type `rss_2.0wNS` is only used internally to read RSS 2.0 feeds whose e
 namespace. For these feeds, `getFeedType` returns `rss_2.0`. Feeds with an unknown default namespace
 can't be read, see [Known issues](../../help/known-issues.md#rss).
 
-By default, only the modules [Dublin Core](../../modules/dublin-core.md) and [Media
-RSS](../../modules/media-rss.md) are read in these feeds. The elements of other modules are
+By default, only the modules [Dublin Core](../../modules/dublin-core.md) and
+[Media RSS](../../modules/media-rss.md) are read in these feeds. The elements of other modules are
 available as [foreign markup](../read-feeds.md#foreign-markup). To read them with the modules,
 [register their parsers](plugin-mechanism.md#property-keys) for `rss_2.0wNS`.

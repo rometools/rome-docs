@@ -8,22 +8,22 @@ Feeds use two date formats:
   for example `2026-12-21T10:00:00Z`
 
 In practice, many feeds use the wrong format, a localized format or a broken one. This page
-describes how ROME parses and writes dates, and how dates map between the feed formats and
+describes how ROME reads and writes dates, and how dates map between the feed formats and
 `SyndFeed`.
 
-## Parsing
+## Reading
 
-ROME parses every date element in the same way, no matter which format the feed has. The
-parser (`com.rometools.rome.io.impl.DateParser.parseDate`) tries these formats in order and
-uses the first that matches the **whole** text:
+ROME reads all dates in the same way, regardless of the format of the feed. It tries the
+following formats in this order and uses the first one that matches the whole text:
 
-1. the extra masks from `datetime.extra.masks`, if any are configured (see below)
+1. the extra masks from `datetime.extra.masks`, if any are configured (see
+   [Extra date formats](#extra-date-formats))
 2. W3C Date and Time
-3. RFC 822, first with the locale of the parser and then, if that fails, with `Locale.US`
+3. RFC 822, first with the selected [locale](#locale) and then, if that fails, with `Locale.US`
 
-So an RSS feed that uses W3C dates, or an Atom feed that uses RFC 822 dates, is still parsed.
+Dates can therefore also be read if an RSS feed uses W3C dates or an Atom feed uses RFC 822 dates.
 
-If no format matches, the date is `null`. ROME does not log a warning and does not throw an
+If no format matches, the date is `null`. ROME doesn't log a warning and doesn't throw an
 exception; the date is simply missing from the result.
 
 ### Examples
@@ -47,13 +47,12 @@ The time shown is UTC.
 | `Monday, December 21, 2026` | `null` |
 | `21.12.2026` | `null` |
 
-The parsing is lenient (`SimpleDateFormat.setLenient(true)`), so out-of-range values such as
-`32 Dec` roll over into the next month instead of failing.
+Values that are out of range are accepted. For example, `32 Dec` becomes the first day of January.
 
 ### Locale
 
 Day and month names in RFC 822 dates are English. Some feeds use names in other languages.
-To parse those, pass a locale to `SyndFeedInput` (or `WireFeedInput`):
+To read them, pass a locale to `SyndFeedInput` (or `WireFeedInput`):
 
 ``` java
 import com.rometools.rome.feed.synd.SyndFeed;
@@ -77,12 +76,12 @@ public class ReadLocalizedDates {
 }
 ```
 
-The first argument switches validation on or off; ROME does not implement validation, so pass
+The first argument switches validation on or off; ROME doesn't implement validation, so pass
 `false`. The default locale is `Locale.US`, not the JVM default locale.
 
 The locale is used for the extra masks, for W3C dates and for the first RFC 822 attempt. The
-second RFC 822 attempt always uses `Locale.US`, so a feed with English names is parsed with
-any locale.
+second RFC 822 attempt always uses `Locale.US`, so a feed with English names can be read
+with any locale.
 
 !!! note "Localized names follow the JDK"
 
@@ -93,19 +92,19 @@ any locale.
 
 ### Extra date formats
 
-To parse other formats, list `SimpleDateFormat` patterns under the key `datetime.extra.masks`
+To read other formats, list `SimpleDateFormat` patterns under the key `datetime.extra.masks`
 in a `rome.properties` file at the root of your classpath. Separate the patterns with `|`:
 
 ``` properties
 datetime.extra.masks=yyyy-MM-dd HH:mm:ss|EEEE, MMMM d, yyyy|dd.MM.yyyy
 ```
 
-With this file, the three `null` results in the table above are parsed as well.
+With this file, the three `null` results in the table above can be read as well.
 
 Keep the following in mind:
 
 - Extra masks are tried **first**, before the W3C and RFC 822 formats. A mask must match the
-  whole text, so a mask normally does not change the result for standard dates. Still, test
+  whole text, so a mask normally doesn't change the result for standard dates. Still, test
   standard dates after you add masks.
 - A mask without a time zone (`z`, `Z` or `X`) interprets the date in the JVM's default time
   zone. With the masks above and the default time zone `Europe/Berlin`,
@@ -124,7 +123,7 @@ When ROME writes a feed, it uses one fixed format per element and always writes 
 | Atom `updated`, `published`, `modified`, `issued`, `created` | W3C Date and Time, seconds, `Z` | `2026-12-21T09:00:00Z` |
 | `dc:date`, `sy:updateBase` | W3C Date and Time, seconds, `Z` | `2026-12-21T09:00:00Z` |
 
-Milliseconds are not written. The time zone of the original feed is not kept: Java's `Date`
+Milliseconds aren't written. The time zone of the original feed isn't kept: Java's `Date`
 has no time zone.
 
 ## Mapping between formats and `SyndFeed`
@@ -133,7 +132,7 @@ has no time zone.
 The feed formats have more dates, and they mean different things. The converters map them as
 follows.
 
-### Parsing: format to `SyndFeed`
+### From the format to `SyndFeed`
 
 | Format | `SyndFeed.publishedDate` | `SyndEntry.publishedDate` | `SyndEntry.updatedDate` |
 | --- | --- | --- | --- |
@@ -157,7 +156,7 @@ Notes:
 - An Atom 1.0 feed's `updated` becomes `publishedDate`, although it is the time of the last
   change, not of publication.
 
-### Generating: `SyndFeed` to format
+### From `SyndFeed` to the format
 
 | Format | Feed level | Entry level |
 | --- | --- | --- |
@@ -169,7 +168,7 @@ Notes:
 | Atom 0.3 | `modified` from `publishedDate` | `modified` and `issued` from `publishedDate` |
 | Atom 1.0 | `updated` from `publishedDate` | `published` from `publishedDate`; `updated` from `updatedDate`, or from `publishedDate` if `updatedDate` is `null` |
 
-`publishedDate` is a convenience property backed by the Dublin Core module (see
-[Common classes](common-classes.md)). For the types where the DC module is registered (RSS 1.0,
-RSS 2.0 and Atom), ROME therefore also writes a `dc:date` element, next to `pubDate` in RSS 2.0
+`publishedDate` is stored in the Dublin Core module, see
+[Common classes](common-classes.md#properties-stored-as-dublin-core). In RSS 1.0, RSS 2.0 and
+Atom, ROME therefore also writes a `dc:date` element, next to `pubDate` in RSS 2.0
 and next to `updated` or `published` in Atom. This is valid and expected.

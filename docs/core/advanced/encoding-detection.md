@@ -1,14 +1,14 @@
 # Encoding detection
 
-A feed is a sequence of bytes. To parse it, ROME must know the character encoding (charset)
+A feed is a sequence of bytes. To read it, ROME must know the character encoding (charset)
 that turns these bytes into characters. Finding the right encoding is harder than it seems:
 
 - The XML 1.0 specification ([section 4.3.3](https://www.w3.org/TR/xml/#charencoding) and
   [appendix F](https://www.w3.org/TR/xml/#sec-guessing)) defines how to detect the encoding
   from the byte order mark (BOM) and the XML declaration (`<?xml ... encoding="..."?>`).
 - When a feed is served over HTTP, the `Content-Type` header can also declare a charset.
-  [RFC 3023](https://www.rfc-editor.org/rfc/rfc3023) defines which information wins. ROME follows this RFC,
-  although [RFC 7303](https://www.rfc-editor.org/rfc/rfc7303) replaced it in 2014.
+  [RFC 3023](https://www.rfc-editor.org/rfc/rfc3023) defines which information wins. ROME follows
+  this RFC, although [RFC 7303](https://www.rfc-editor.org/rfc/rfc7303) replaced it in 2014.
 - Many servers and feeds declare the wrong encoding, or contradictory encodings.
 
 An XML parser that reads a byte stream handles the first point, but it knows nothing about
@@ -82,7 +82,7 @@ and [XML on the Web Has Failed](https://www.xml.com/pub/a/2004/07/21/dive.html).
     Pass the `Content-Type` header to the constructor, so `XmlReader` can apply the HTTP
     rules.
 
-`getEncoding()` returns the encoding that was detected.
+`getEncoding` returns the encoding that was detected.
 
 ### Constructors
 
@@ -104,7 +104,7 @@ strict mode. Use a raw constructor when you have no `Content-Type`.
 
 Where the rules below say "default", ROME uses:
 
-1. the `defaultEncoding` constructor argument, if it is not `null`
+1. the `defaultEncoding` constructor argument, if it isn't `null`
 2. otherwise the value set with the static method `XmlReader.setDefaultEncoding(String)`, if any
 3. otherwise UTF-8 (raw rules) or US-ASCII (`text/xml` without charset, HTTP rules)
 
@@ -152,7 +152,7 @@ else if BOMEnc is 'UTF-16BE' or 'UTF-16LE'
 - **1.1** Strictly, an encoding declaration of `UTF-16` requires a BOM. Because the byte order
   could be guessed from the XML declaration, ROME accepts the document.
 - **1.2** The declared encoding is used. A mismatch between the declaration and the actual
-  bytes is not detected here; it shows up as a decoding or parsing error later.
+  bytes isn't detected here; it shows up as a decoding or parsing error later.
 - **1.3 to 1.6** The BOM and the declaration contradict each other.
 
 ## HTTP detection
@@ -198,13 +198,13 @@ else
   declaration says otherwise.
 - **2.2 to 2.4** RFC 3023, section 4: rules for UTF-16 and the BOM.
 - **2.5** The charset from the HTTP header wins over the XML declaration.
-- **2.6** RFC 3023 does not define how to handle other MIME types, such as `text/html` or
+- **2.6** RFC 3023 doesn't define how to handle other MIME types, such as `text/html` or
   `text/plain`.
 
 ## Lenient mode
 
 Many feeds break these rules. For example, servers often send `text/xml` or `text/html`
-without a charset, or a charset that does not match the document. Therefore `XmlReader` is
+without a charset, or a charset that doesn't match the document. Therefore `XmlReader` is
 lenient by default. Pass `lenient = false` to a constructor to get the strict behavior.
 
 In lenient mode, `XmlReader` works as follows:
@@ -252,22 +252,22 @@ all collected information, for example:
 Invalid encoding, CT-MIME [text/plain] CT-Enc [null] BOM [null] XML guess [UTF-8] XML prolog [null], Invalid MIME
 ```
 
-The exception also provides the values through `getContentTypeMime()`,
-`getContentTypeEncoding()`, `getBomEncoding()`, `getXmlGuessEncoding()` and `getXmlEncoding()`.
-`getInputStream()` returns the stream with all bytes that were read, so you can retry with
+The exception also provides the values through `getContentTypeMime`,
+`getContentTypeEncoding`, `getBomEncoding`, `getXmlGuessEncoding` and `getXmlEncoding`.
+`getInputStream` returns the stream with all bytes that were read, so you can retry with
 your own encoding.
 
 Other errors are thrown as plain `IOException`, also in lenient mode:
 
-- The XML declaration does not end within the first 4096 bytes
+- The XML declaration doesn't end within the first 4096 bytes
   (`XML prolog or ROOT element not found on first 4096 bytes`).
 - The stream ends inside the XML declaration (`Unexpected end of XML stream`).
-- A UTF-16 BOM does not match the byte order of the XML declaration (case 1.5).
+- A UTF-16 BOM doesn't match the byte order of the XML declaration (case 1.5).
 
 ## Alternatives
 
 - `SyndFeedInput.build(InputSource)` with a byte stream lets the XML parser detect the encoding
   from the BOM and the XML declaration. It ignores HTTP headers.
-- `SyndFeedInput.build(File)` does not use `XmlReader`. Use
+- `SyndFeedInput.build(File)` doesn't use `XmlReader`. Use
   `build(new XmlReader(file))` instead.
 - `SyndFeedInput.build(Reader)` uses your reader as it is. ROME does no detection.

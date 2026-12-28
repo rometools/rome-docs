@@ -3,7 +3,7 @@
 You only need this page if your application is a Java module, which means that it contains a
 `module-info.java`. If it runs on the class path, there is nothing to configure.
 
-ROME's JARs are not full Java modules (they have no `module-info.class`), but they declare
+ROME's JARs aren't full Java modules (they have no `module-info.class`), but they declare
 automatic module names:
 
 | Artifact | Module name |
@@ -35,8 +35,9 @@ If you use `rome-modules` or `rome-opml`, add their modules as well.
 
 ## Custom plugins
 
-If your module contains [plugins](plugin-mechanism.md) or [custom modules](../../modules/custom-modules.md),
-ROME must be able to access their classes. Open or export their packages:
+If your module contains [plugins](plugin-mechanism.md) or
+[custom modules](../../modules/custom-modules.md), ROME must be able to access their classes. Open
+or export their packages:
 
 ``` java title="module-info.java" hl_lines="5 7"
 module org.example.app {
@@ -53,6 +54,6 @@ module org.example.app {
 is neither opened nor exported, ROME can't create the plugins and fails with an
 `IllegalAccessException`, which is wrapped in another exception.
 
-Put your `rome.properties` at the root of your JAR. Resources at the root of a named module are not
+Put your `rome.properties` at the root of your JAR. Resources at the root of a named module aren't
 encapsulated, so ROME can read them. ROME also finds the `rome.properties` files of other JARs on
 the class path or module path.

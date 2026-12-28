@@ -111,8 +111,8 @@ How to use wire feeds is described under [Read feeds](../read-feeds.md#format-sp
 
 A converter converts between a wire feed and a `SyndFeed`. ROME has a converter for each feed type,
 for example `ConverterForRSS20` and `ConverterForAtom10`. They implement the interface
-`com.rometools.rome.feed.synd.Converter` and can be replaced, see [Plugin
-mechanism](plugin-mechanism.md#writing-plugins).
+`com.rometools.rome.feed.synd.Converter` and can be replaced, see
+[Plugin mechanism](plugin-mechanism.md#writing-plugins).
 
 How dates and identifiers are converted is described under [Date handling](date-handling.md) and
 [URI mapping](uri-mapping.md).

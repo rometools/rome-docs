@@ -20,37 +20,37 @@ ROME reads its configuration from two places:
    `ClassLoader.getResources("rome.properties")`, so each JAR can carry its own file.
 
 To add plugins, put a `rome.properties` file at the root of your JAR or classpath (in a Maven
-project: `src/main/resources/rome.properties`). Do not edit or replace the master file.
+project: `src/main/resources/rome.properties`). Don't edit or replace the master file.
 
 !!! note "Load order"
 
     The master file is always loaded first. The order of the other `rome.properties` files
     follows the order in which the class loader returns them, which is usually the classpath
-    order. Do not rely on a particular order between two extension JARs.
+    order. Don't rely on a particular order between two extension JARs.
 
 ## Property keys
 
 | Key | Plugin interface | Plugins are identified by |
 | --- | --- | --- |
-| `WireFeedParser.classes` | `com.rometools.rome.io.WireFeedParser` | feed type (`getType()`) |
-| `WireFeedGenerator.classes` | `com.rometools.rome.io.WireFeedGenerator` | feed type (`getType()`) |
-| `Converter.classes` | `com.rometools.rome.feed.synd.Converter` | feed type (`getType()`) |
-| `<type>.feed.ModuleParser.classes` | `com.rometools.rome.io.ModuleParser` | namespace URI (`getNamespaceUri()`) |
+| `WireFeedParser.classes` | `com.rometools.rome.io.WireFeedParser` | feed type (`getType`) |
+| `WireFeedGenerator.classes` | `com.rometools.rome.io.WireFeedGenerator` | feed type (`getType`) |
+| `Converter.classes` | `com.rometools.rome.feed.synd.Converter` | feed type (`getType`) |
+| `<type>.feed.ModuleParser.classes` | `com.rometools.rome.io.ModuleParser` | namespace URI (`getNamespaceUri`) |
 | `<type>.item.ModuleParser.classes` | `com.rometools.rome.io.ModuleParser` | namespace URI |
 | `<type>.person.ModuleParser.classes` | `com.rometools.rome.io.ModuleParser` | namespace URI |
 | `<type>.feed.ModuleGenerator.classes` | `com.rometools.rome.io.ModuleGenerator` | namespace URI |
 | `<type>.item.ModuleGenerator.classes` | `com.rometools.rome.io.ModuleGenerator` | namespace URI |
 | `<type>.person.ModuleGenerator.classes` | `com.rometools.rome.io.ModuleGenerator` | namespace URI |
 
-`<type>` is a feed type such as `rss_2.0` or `atom_1.0` (see [Feed type detection](feed-type-detection.md)).
-`feed` means the channel or feed level, `item` the item or entry level, and `person` the Atom 1.0
-person constructs (author and contributor).
+`<type>` is a feed type such as `rss_2.0` or `atom_1.0` (see
+[Feed type detection](feed-type-detection.md)). `feed` means the channel or feed level, `item` the
+item or entry level, and `person` the Atom 1.0 person constructs (author and contributor).
 
 Two more keys configure behavior instead of plugins:
 
 | Key | Meaning |
 | --- | --- |
-| `datetime.extra.masks` | Extra date formats for parsing, see [Date handling](date-handling.md) |
+| `datetime.extra.masks` | Extra date formats for reading feeds, see [Date handling](date-handling.md) |
 | `xml.namespaces.max` | Maximum number of namespace declarations per document (default `100`), see [XML security](xml-security.md) |
 
 ### Value syntax
@@ -60,7 +60,7 @@ Two more keys configure behavior instead of plugins:
 - `datetime.extra.masks` is different: masks are separated by `|`, because date masks
   contain spaces and commas.
 - For plugin keys, the values of **all** files are combined. Your file adds to the master file;
-  it does not replace it.
+  it doesn't replace it.
 - For `xml.namespaces.max`, the value from the **last** file that defines it wins.
 
 Example from `rome-modules` (shortened):
@@ -111,7 +111,7 @@ xml.namespaces.max=100
 ```
 
 The Dublin Core module (`DCModuleParser`/`DCModuleGenerator`) is registered for `rss_1.0`,
-`rss_2.0`, `atom_0.3` and `atom_1.0` (and `rss_2.0wNS` for parsing). The Syndication module
+`rss_2.0`, `atom_0.3` and `atom_1.0` (and `rss_2.0wNS` for reading). The Syndication module
 (`SyModuleParser`/`SyModuleGenerator`) is registered at feed level for `rss_1.0`, `atom_0.3`
 and `atom_1.0`. The RSS 0.9x types have no modules registered by default, but you can register
 modules for them in the same way.
@@ -120,8 +120,8 @@ modules for them in the same way.
 
 ### Parsers: first match wins
 
-When you parse a document, ROME asks each parser in turn whether the document is its type
-(`isMyType(Document)`). The first parser that answers `true` parses the document. The order is
+When you read a feed, ROME asks each parser in turn whether it accepts the document
+(`isMyType`). The first parser that returns `true` is used. The order is
 the order in which the classes appear in the `rome.properties` files. That is why
 `RSS20wNSParser` comes before `RSS20Parser` in the master file: both would accept an RSS 2.0
 document that uses the UserLand namespace.
@@ -132,8 +132,8 @@ If no parser accepts the document, ROME throws an `IllegalArgumentException` wit
 ### Generators and converters: by feed type
 
 Generators and converters are looked up by feed type. When you call
-`new SyndFeedOutput().output(feed, writer)`, ROME uses the generator whose `getType()` equals
-`feed.getFeedType()`.
+`new SyndFeedOutput().output(feed, writer)`, ROME uses the generator whose `getType` equals
+`feed.getFeedType`.
 
 ### Module parsers: by namespace
 
@@ -163,11 +163,10 @@ them with `Invalid document`. This parser accepts them as well:
 
 ``` java
 package org.example.rome;
+import com.rometools.rome.io.impl.RSS20Parser;
 
 import org.jdom2.Document;
 import org.jdom2.Element;
-
-import com.rometools.rome.io.impl.RSS20Parser;
 
 /**
  * Also accepts RSS 2.0 feeds that declare version="2" instead of version="2.0".
@@ -191,11 +190,11 @@ Register it in `src/main/resources/rome.properties`:
 WireFeedParser.classes=org.example.rome.TolerantRSS20Parser
 ```
 
-`TolerantRSS20Parser` inherits `getType()` from `RSS20Parser` and returns `rss_2.0`. It
-therefore replaces the built-in `RSS20Parser`. Feeds it parses are reported as `rss_2.0`, and
+`TolerantRSS20Parser` inherits `getType` from `RSS20Parser` and returns `rss_2.0`. It
+therefore replaces the built-in `RSS20Parser`. Feeds it reads are reported as `rss_2.0`, and
 the built-in RSS 2.0 converter and module parsers are used for them.
 
-!!! note "Classes in `io.impl` are not a stable API"
+!!! note "Classes in `io.impl` aren't a stable API"
 
     `RSS20Parser` and the other classes in `com.rometools.rome.io.impl` are implementation
     classes. Their protected methods can change between minor releases. If you extend them,
@@ -205,8 +204,8 @@ the built-in RSS 2.0 converter and module parsers are used for them.
 
 | To add | Implement | Useful base class |
 | --- | --- | --- |
-| A feed format (parsing) | `WireFeedParser` | `com.rometools.rome.io.impl.BaseWireFeedParser` |
-| A feed format (output) | `WireFeedGenerator` | `com.rometools.rome.io.impl.BaseWireFeedGenerator` |
+| Reading a feed format | `WireFeedParser` | `com.rometools.rome.io.impl.BaseWireFeedParser` |
+| Writing a feed format | `WireFeedGenerator` | `com.rometools.rome.io.impl.BaseWireFeedGenerator` |
 | Conversion to and from `SyndFeed` | `Converter` | one of the `ConverterFor*` classes in `com.rometools.rome.feed.synd.impl` |
 | A namespace (module) | `ModuleParser` and `ModuleGenerator` | none needed, see [Create a module](../../modules/custom-modules.md) |
 
@@ -245,11 +244,11 @@ public interface ModuleGenerator {
 
 `BaseWireFeedParser` and `BaseWireFeedGenerator` read the
 `<type>.feed|item|person.ModuleParser.classes` and `...ModuleGenerator.classes` keys for you.
-They also handle foreign markup and provide helper methods for module parsing and generation.
+They also handle foreign markup and provide helper methods for reading and writing modules.
 
 A new feed format needs all three plugins (parser, generator and converter) with the same
-feed type. A parser for a variant of an existing format can be enough on its own: the parsers
-for `rss_2.0wNS` and `rss_2.0yahoo` have their own plugin key, but the `Channel` they return
+feed type. A parser for a variant of an existing format can be enough on its own: the parser
+for `rss_2.0wNS` has its own plugin key, but the `Channel` it returns
 has the feed type `rss_2.0`, so the existing RSS 2.0 converter and generator are used.
 
 ### Module plugins that need the feed parser
@@ -265,15 +264,15 @@ generator handle nested elements. The SSE module in `rome-modules` uses this.
 - If your application is a Java module, it must open or export the package of the plugin class, see
   [Java modules](java-modules.md#custom-plugins).
 - ROME creates each plugin once per property key and class loader (see
-  [When plugins are loaded](#when-plugins-are-loaded)) and shares the instance across threads. Do
-  not keep per-feed state in fields.
+  [When plugins are loaded](#when-plugins-are-loaded)) and shares the instance across threads. Don't
+  keep per-feed state in fields.
 - If the constructor of a plugin class fails, ROME throws a `RuntimeException` with the message
   `could not instantiate plugin <class name>`.
-- If a class is not found, for example because of a typo in `rome.properties`, the message is
+- If a class isn't found, for example because of a typo in `rome.properties`, the message is
   `could not instantiate plugin null`, see
   [Known issues](../../help/known-issues.md#name-of-a-missing-plugin-class-is-not-reported).
-- When you parse with `SyndFeedInput.build(Reader)`, these exceptions may reach you wrapped in a
-  `ParsingFeedException` with the message `Invalid XML`. Check the cause.
+- When you read a feed with `SyndFeedInput.build(Reader)`, these exceptions may reach you wrapped in
+  a `ParsingFeedException` with the message `Invalid XML`. Check the cause.
 
 ## When plugins are loaded
 
@@ -312,7 +311,7 @@ public class SetClassLoader {
 ```
 
 The setting is global for the JVM (or for the class loader that loaded ROME). Plugins that were
-already loaded are not reloaded.
+already loaded aren't reloaded.
 
 For OSGi containers, see [OSGi](osgi.md#plugins-and-class-loaders).
 
@@ -320,7 +319,7 @@ For OSGi containers, see [OSGi](osgi.md#plugins-and-class-loaders).
 
 | Artifact | What its `rome.properties` adds |
 | --- | --- |
-| `rome-modules` | Module parsers and generators for many namespaces (iTunes, Media RSS, GeoRSS, Content, Slash and others), and the parse-only feed type `rss_2.0yahoo` |
+| `rome-modules` | Module parsers and generators for many namespaces (iTunes, Media RSS, GeoRSS, Content, Slash and others) |
 | `rome-opml` | Parsers, generators and converters for OPML (`opml_1.0`, `opml_1.1`, `opml_2.0`) |
 
 See [Modules](../../modules/index.md) and [OPML](../../opml/index.md).

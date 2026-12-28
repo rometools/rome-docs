@@ -25,9 +25,9 @@ securely, see
 
 ## Allowing DOCTYPE declarations
 
-Some feeds contain a DOCTYPE declaration. It is required in [RSS 0.91
-Netscape](../feed-formats/rss-0-91.md), so these feeds can't be read by default. To allow DOCTYPE
-declarations, call `setAllowDoctypes`:
+Some feeds contain a DOCTYPE declaration. It is required in
+[RSS 0.91 Netscape](../feed-formats/rss-0-91.md), so these feeds can't be read by default. To allow
+DOCTYPE declarations, call `setAllowDoctypes`:
 
 ``` java
 import com.rometools.rome.feed.synd.SyndFeed;

@@ -13,19 +13,19 @@ describes how ROME maps them to `uri` and back.
   `link` points to the website, not to the feed, and several feeds of one website often share it.
 - **RSS 0.94 and 2.0** have an optional item `guid`. If its attribute `isPermaLink` is `true`
   (the default), the guid is also the URL of the item. If it is `false`, the guid is only an
-  identifier, and it does not have to be a URI.
+  identifier, and it doesn't have to be a URI.
 - **RSS 1.0** identifies the channel and each item with the `rdf:about` attribute.
 - **Atom 0.3 and 1.0** have an `id` element (a URI) for the feed and each entry. It is
   required in Atom 1.0 and optional in Atom 0.3.
 
-Because ROME cannot always get an identifier from the feed, it falls back to the link where this
+Because ROME can't always get an identifier from the feed, it falls back to the link where this
 makes sense.
 
 ## Reading a feed
 
 ### Feed `uri`
 
-| Format | `SyndFeed.getUri()` |
+| Format | `SyndFeed.getUri` |
 | --- | --- |
 | RSS 0.90 | `null` |
 | RSS 0.91 Netscape | `null` |
@@ -38,7 +38,7 @@ makes sense.
 | Atom 0.3 | the feed `id`, else `null` |
 | Atom 1.0 | the feed `id`, else `null` |
 
-ROME does not know the URL from which you fetched the feed. If you need a feed identifier for RSS
+ROME doesn't know the URL from which you fetched the feed. If you need a feed identifier for RSS
 feeds, set it yourself, for example to the feed URL:
 
 ``` java
@@ -67,7 +67,7 @@ public class SetFeedUri {
 
 ### Entry `uri`
 
-| Format | `SyndEntry.getUri()` | Effect on `SyndEntry.getLink()` |
+| Format | `SyndEntry.getUri` | Effect on `SyndEntry.getLink` |
 | --- | --- | --- |
 | RSS 0.90 | the item `link`, else `null` | – |
 | RSS 0.91 Netscape | the item `link`, else `null` | – |
@@ -85,7 +85,7 @@ The rule for RSS 2.0 links exists because many RSS 2.0 feeds have a permalink gu
 
 !!! tip "Use `uri` for de-duplication, but expect `null`"
 
-    `getUri()` returns `null` if the item has neither an identifier nor a link. Fall back to
+    `getUri` returns `null` if the item has neither an identifier nor a link. Fall back to
     other data, such as the title and the date, if you need a key for every entry.
 
     ROME returns URIs exactly as they are in the feed. Different spellings of the same link are
@@ -124,8 +124,8 @@ The rule for RSS 2.0 links exists because many RSS 2.0 feeds have a permalink gu
 | Atom 0.3 | the entry `id`; nothing if `uri` is `null` |
 | Atom 1.0 | the entry `id`; nothing if `uri` is `null` |
 
-ROME does not write the `uri` into an RSS `link` element if the entry has no link, because the
-`uri` is not necessarily a URL that a browser can open.
+ROME doesn't write the `uri` into an RSS `link` element if the entry has no link, because the
+`uri` isn't necessarily a URL that a browser can open.
 
 Example for RSS 2.0, an entry with `uri` set to `urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a`
 and `link` set to `https://example.org/posts/1`:
@@ -152,7 +152,7 @@ Without `uri`:
 
     Atom 1.0 requires an `id` in the feed and in every entry. ROME writes `id` only from `uri`.
     When you create Atom feeds, set `uri` on the
-    `SyndFeed` and on every `SyndEntry`. Use a stable value that does not change when the
+    `SyndFeed` and on every `SyndEntry`. Use a stable value that doesn't change when the
     entry is edited, such as a `tag:` URI ([RFC 4151](https://www.rfc-editor.org/rfc/rfc4151))
     or a `urn:uuid:` URI that you store with the entry.
 
@@ -163,8 +163,9 @@ from the original. For example:
 
 - An RSS 2.0 `guid` that is a permalink is written with `isPermaLink="false"`, see
   [Known issues](../../help/known-issues.md#permalinks-are-written-as-ispermalink-false).
-- An RSS 2.0 item without `guid` gets `<guid isPermaLink="false">` with the item link when it is written.
+- An RSS 2.0 item without `guid` gets `<guid isPermaLink="false">` with the item link when it is
+  written.
 - An Atom entry without `id` gets its alternate link as `id`.
-- Writing to RSS 0.90 to 0.94 loses all identifiers that are not links.
+- Writing to RSS 0.90 to 0.94 loses all identifiers that aren't links.
 
 If you need the original data, use the [WireFeed](../read-feeds.md#format-specific-data).

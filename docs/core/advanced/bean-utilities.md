@@ -1,6 +1,6 @@
 # Bean utilities
 
-The ROME beans (`SyndFeedImpl`, `Channel`, `Entry`, module implementations and so on) do not
+The ROME beans (`SyndFeedImpl`, `Channel`, `Entry`, module implementations and so on) don't
 implement `toString`, `equals`, `hashCode` and `clone` by hand. They delegate to a few helper
 classes in the package `com.rometools.rome.feed.impl`, which work by introspection on the bean
 properties.
@@ -18,22 +18,22 @@ You can use these helpers in your own beans, for example in a
 | `EqualsBean` | Compares two beans property by property and calculates hash codes, for implementing `equals` and `hashCode` |
 | `ToStringBean` | Prints all properties of a bean, including nested beans, for implementing `toString` |
 
-A property is a pair of a public getter (`getX()` or `isX()` for `boolean`) and, for cloning
+A property is a pair of a public getter (`getX` or `isX` for `boolean`) and, for cloning
 and copying, a public setter. Introspection uses the class you pass as `beanClass`. Pass the
 interface or class that defines the properties you want to consider.
 
 ## Example
 
 ``` java
+import com.rometools.rome.feed.impl.CloneableBean;
+import com.rometools.rome.feed.impl.EqualsBean;
+import com.rometools.rome.feed.impl.ToStringBean;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-
-import com.rometools.rome.feed.impl.CloneableBean;
-import com.rometools.rome.feed.impl.EqualsBean;
-import com.rometools.rome.feed.impl.ToStringBean;
 
 public class Bookmark implements Cloneable, Serializable {
 
@@ -102,7 +102,7 @@ public class BookmarkExample {
 }
 ```
 
-Output of `toString()` (the date is printed in the JVM's time zone):
+Output of `toString` (the date is printed in the JVM's time zone):
 
 ``` text
 Bookmark.created=Thu Jan 01 01:00:00 CET 1970
@@ -122,8 +122,8 @@ setter. Results are cached per class.
 
 `CloneableBean.beanClone(obj, ignoreProperties)` creates a deep copy:
 
-1. It creates a new instance with the public no-argument constructor of `obj.getClass()`.
-2. For every property with a getter **and** a setter that is not listed in `ignoreProperties`,
+1. It creates a new instance with the public no-argument constructor of `obj.getClass`.
+2. For every property with a getter **and** a setter that isn't listed in `ignoreProperties`,
    it reads the value, clones it and sets it on the copy.
 
 Values are cloned as follows:
@@ -134,7 +134,7 @@ Values are cloned as follows:
 | `String`, wrapper types (`Integer`, `Boolean` ...) | same instance (immutable) |
 | Arrays | new array, elements cloned |
 | `Collection`, `Map` | new instance of the same class, elements cloned |
-| Other `Cloneable` objects with a public `clone()` method (for example `Date`) | `clone()` |
+| Other `Cloneable` objects with a public `clone` method (for example `Date`) | result of `clone` |
 | Anything else | `CloneNotSupportedException` |
 
 Use `ignoreProperties` for properties that are derived from other properties. `SyndFeedImpl`,
@@ -153,15 +153,15 @@ public interface CopyFrom {
 }
 ```
 
-`getInterface()` returns the interface that defines the properties to copy, such as
+`getInterface` returns the interface that defines the properties to copy, such as
 `SyndFeed.class` or `DCModule.class`. ROME uses it in two places:
 
 - `SyndFeedImpl`, `SyndEntryImpl` and other Synd classes implement `copyFrom` with
   `CopyFromHelper`. For feeds and entries, some properties are lost. Use `clone` to copy them
   completely, see [Known issues](../../help/known-issues.md#copyfrom-does-not-copy-all-properties).
 - Modules must implement `CopyFrom`. ROME copies (clones) every module during the conversion
-  between `WireFeed` and `SyndFeed`. `ModuleImpl` does not implement `getInterface()` and
-  `copyFrom()` for you. See
+  between `WireFeed` and `SyndFeed`. `ModuleImpl` doesn't implement `getInterface` and
+  `copyFrom` for you. See
   [Create a module](../../modules/custom-modules.md#implementation).
 
 `CopyFromHelper` is configured with the interface and two maps:
@@ -194,4 +194,4 @@ prefix is the simple class name of the object. Lists and arrays are printed with
 (`tags[0]`), maps with the key (`map[key]`). Nested beans that use `ToStringBean` themselves are
 printed with the full path as prefix, for example `SyndFeedImpl.entries[0].title=...`.
 
-The order of the properties is the order returned by the introspection and is not guaranteed.
+The order of the properties is the order returned by the introspection and isn't guaranteed.
