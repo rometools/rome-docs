@@ -371,6 +371,17 @@ Issues that only affect certain versions of a format are listed under the respec
 
     - **Workaround:** [Register the generator manually](../modules/georss.md#gml).
 
+??? bug "Location is written twice with the GML encoding"
+
+    If `GMLGenerator` is registered and a feed with the GML encoding is read and written again, the
+    element `georss:where` is contained twice in each entry.
+
+    - **Location:** `BaseWireFeedParser.java:99`
+    - **Cause:** The module is assigned to the GML namespace, but `where` belongs to the GeoRSS
+      namespace. The element is therefore also kept as foreign markup.
+    - **Workaround:** Remove the element from the foreign markup of each entry before writing:
+      `entry.getForeignMarkup().removeIf(element -> element.getName().equals("where"))`.
+
 ??? bug "Not all geometries are written"
 
     Geometries that an encoding doesn't support are omitted without an exception. A message is
@@ -478,6 +489,22 @@ Issues that only affect certain versions of a format are listed under the respec
     `rome.properties`.
 
     - **Workaround:** [Register the module manually](../modules/simple-sharing-extensions.md#registration).
+
+??? bug "Related feeds are not written"
+
+    The property `related` of `Sharing` is lost when writing.
+
+    - **Location:** `SSE091Generator.java:116`
+    - **Cause:** The element `sx:related` is created, but not added to the document.
+
+??? bug "Sharing information is expected outside the channel"
+
+    According to the specification, `sx:sharing` belongs in `channel` and `sx:related` in
+    `sx:sharing`. ROME only reads both elements directly below `rss` and also writes `sx:sharing`
+    there. For feeds that follow the specification, `Sharing` is therefore missing, and the data is
+    only available as foreign markup. `Sync` is not affected.
+
+    - **Location:** `SSE091Parser.java:81` and `SSE091Generator.java:107`
 
 ### Slash
 
