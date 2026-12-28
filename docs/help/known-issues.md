@@ -455,13 +455,6 @@ Issues that only affect certain versions of a format are listed under the respec
 
     - **Location:** `ITunesGenerator.java:65`
 
-### Media RSS
-
-??? bug "Parser is registered twice"
-
-    `MediaModuleParser` is registered twice for RSS 2.0 feeds in `rome.properties`. This has no
-    effect.
-
 ### Simple List Extensions
 
 ??? bug "Feeds without listinfo can't be read"
