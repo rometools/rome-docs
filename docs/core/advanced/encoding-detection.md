@@ -205,7 +205,7 @@ else
 
 Many feeds break these rules. For example, servers often send `text/xml` or `text/html`
 without a charset, or a charset that does not match the document. Therefore `XmlReader` is
-lenient by default. Pass `lenient = false` to a constructor to get the strict behaviour.
+lenient by default. Pass `lenient = false` to a constructor to get the strict behavior.
 
 In lenient mode, `XmlReader` works as follows:
 

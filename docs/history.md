@@ -7,14 +7,14 @@ icon: lucide/history
 The name ROME was originally explained as *"RSS and atOM utilitiEs"*, and the project's motto is
 *"All roads lead to ROME"* — every feed format ends up in the same object model.
 
-ROME was started at Sun Microsystems in 2004, when the various flavours of RSS and Atom were
+ROME was started at Sun Microsystems in 2004, when the various flavors of RSS and Atom were
 "reaching a tipping point". Several projects at Sun consumed and produced syndication feeds, but
 the Java libraries available at the time did not satisfy the team. Before starting ROME, the team
 evaluated them:
 
 | Library | Assessment at the time |
 |---|---|
-| Informa | Existing since 2002, but "too complicated to grasp and use" (19 interfaces and 12 marker interfaces). Reads all RSS flavours, but writes only RSS 1.0 and 0.91; no RSS 2.0 output and no Atom support. Its focus had moved to Hibernate/Castor persistence and JSP tag libraries. |
+| Informa | Existing since 2002, but "too complicated to grasp and use" (19 interfaces and 12 marker interfaces). Reads all RSS flavors, but writes only RSS 1.0 and 0.91; no RSS 2.0 output and no Atom support. Its focus had moved to Hibernate/Castor persistence and JSP tag libraries. |
 | RSS4J | Last release 0.92 in April 2002; supports only RSS 0.90, 0.91 and 1.0. Considered dead. |
 | RSS Utilities | A one-off JSP tag library by Rodrigo Oliveira (August 2003) with a small parser for RSS 0.91, 0.92 and 2.0; no RSS 1.0 or Atom. |
 | RSSLibJ | Generation-focused RSS library, maintained but being refactored (entry added by one of its authors). |
@@ -29,7 +29,7 @@ The stated goal was to **ESCAPE** from "Syndication Feeds Hell". The library had
 
 | Goal | Meaning |
 |---|---|
-| **E**asy to use | Given a URL, get back a feed object independent of the underlying format, and serialise it to any format. |
+| **E**asy to use | Given a URL, get back a feed object independent of the underlying format, and serialize it to any format. |
 | **S**imple | Give developers back the simplicity that made RSS successful: a very simple model for feeds and entries that hides the details of the formats. |
 | **C**omplete | Handle all versions of RSS and Atom. |
 | **A**bstract | Provide a Java-friendly abstraction layer that maps the commonalities of all formats into one simple JavaBeans model. |
@@ -53,7 +53,7 @@ The resulting two-level design – the format-specific *WireFeed* beans and the 
 | 2007 | Propono (Atom Publishing Protocol), developed by Dave Johnson, is published, versions 0.4 to 0.6. |
 | 2008 – 2009 | ROME 1.0 RC1, RC2 and finally **ROME 1.0** (March 2009), published by Nick Lothian. |
 | 2011 | After java.net has migrated its projects to a new infrastructure in late 2010, ROME moves to rometools on JIRA Studio (`rometools.jira.com`), with its own issue tracker, wiki and Subversion repository. Martin Kurz migrates more than 100 wiki pages in August. New subproject releases use the group ID `org.rometools`. Robert Cooper moves the code to the new repository, unifies the extension modules and develops Certiorem. The unreleased core code now requires Java 5 and partly uses generics. |
-| 2013 | Patrick Gotthard moves the source code and the issues to GitHub in September ([rometools](https://github.com/rometools) organisation) and revives the project. Martin Kurz converts the wiki content to a Maven site based on APT. In October, Patrick Gotthard extends the incomplete use of generics to most of the code ([#172](https://github.com/rometools/rome/pull/172)) and moves ROME to JDOM 2. From then on, Patrick Gotthard and Martin Kurz are the most active developers. |
+| 2013 | Patrick Gotthard moves the source code and the issues to GitHub in September ([rometools](https://github.com/rometools) organization) and revives the project. Martin Kurz converts the wiki content to a Maven site based on APT. In October, Patrick Gotthard extends the incomplete use of generics to most of the code ([#172](https://github.com/rometools/rome/pull/172)) and moves ROME to JDOM 2. From then on, Patrick Gotthard and Martin Kurz are the most active developers. |
 | 2014 | **ROME 1.5.0** (June 2014), the first release under the group ID `com.rometools`, renames all packages from `com.sun.syndication.*` / `org.rometools.*` to `com.rometools.*`. It uses generics and requires **Java 6**. See [Upgrading to 1.5+](releases/upgrade-guides/upgrade-to-1-5.md). |
 | 2015 – 2020 | Patrick Gotthard and Misha Onoprienko maintain ROME together. Since then, Patrick Gotthard has been the main developer. |
 | 2016 | **ROME 1.6.0** merges the separate repositories (core, modules, OPML, Fetcher, Propono and Certiorem) into one multi-module repository; Fetcher is deprecated. |

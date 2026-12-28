@@ -25,8 +25,8 @@ The `com.rometools.rome.feed.synd` package contains the abstraction that most ap
 | `SyndFeed` | `SyndFeedImpl` | A feed: metadata, entries, modules and foreign markup. |
 | `SyndEntry` | `SyndEntryImpl` | An entry (Atom) or item (RSS). |
 | `SyndContent` | `SyndContentImpl` | A piece of text with a type (`text/plain`, `text/html`, Atom `text`/`html`/`xhtml`, …): titles, descriptions, contents. |
-| `SyndLink` | `SyndLinkImpl` | A link with `href`, `rel`, `type`, `hreflang`, `title` and `length` (modelled after Atom links). |
-| `SyndPerson` | `SyndPersonImpl` | An author or contributor with name, e-mail and URI. |
+| `SyndLink` | `SyndLinkImpl` | A link with `href`, `rel`, `type`, `hreflang`, `title` and `length` (modeled after Atom links). |
+| `SyndPerson` | `SyndPersonImpl` | An author or contributor with name, email and URI. |
 | `SyndCategory` | `SyndCategoryImpl` | A category with name, label and taxonomy URI. |
 | `SyndEnclosure` | `SyndEnclosureImpl` | An attached file with URL, MIME type and length. |
 | `SyndImage` | `SyndImageImpl` | A feed image or icon. |

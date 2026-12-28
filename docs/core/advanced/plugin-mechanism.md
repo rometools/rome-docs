@@ -46,7 +46,7 @@ project: `src/main/resources/rome.properties`). Do not edit or replace the maste
 `feed` means the channel or feed level, `item` the item or entry level, and `person` the Atom 1.0
 person constructs (author and contributor).
 
-Two more keys configure behaviour instead of plugins:
+Two more keys configure behavior instead of plugins:
 
 | Key | Meaning |
 | --- | --- |
@@ -282,7 +282,7 @@ Plugins are loaded on first use and then cached:
 - `WireFeedInput` and `WireFeedOutput` keep one set of parsers or generators **per class
   loader**.
 - Each parser and generator loads its own module plugins when it is created.
-- The converters are loaded once, when the class `SyndFeedImpl` is initialised.
+- The converters are loaded once, when the class `SyndFeedImpl` is initialized.
 - The `rome.properties` files are read once per class loader.
 
 Changes to `rome.properties` files therefore have no effect on a running application. Restart
