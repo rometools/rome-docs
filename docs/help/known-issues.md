@@ -155,13 +155,6 @@ Issues that only affect certain versions of a format are listed under the respec
     - **Workaround:** Enable `preserveWireFeed`, read the categories from the original `Feed` and set
       them with `SyndFeed.setCategories`.
 
-??? bug "Date is lost when converting to RSS"
-
-    If an Atom entry only contains `updated` but not `published`, the RSS item has no
-    `pubDate`. This may be intended.
-
-    - **Workaround:** Copy the date with `entry.setPublishedDate(entry.getUpdatedDate())`.
-
 ??? bug "Feed as source of its own entries causes a StackOverflowError"
 
     If `SyndEntry.setSource` is called with the feed that contains the entry, writing the entry

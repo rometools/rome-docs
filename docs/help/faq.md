@@ -32,6 +32,14 @@ icon: lucide/circle-question-mark
     formats and change the language of day and month names, see
     [Date handling](../core/advanced/date-handling.md#extra-date-formats).
 
+??? question "Why is the date missing after converting Atom to RSS?"
+
+    [](){ #date-missing-after-converting-atom-to-rss style="scroll-margin-top: 6.5rem" }
+
+    In Atom 1.0, `published` is optional, and many entries only contain `updated`. ROME only writes
+    the publication date to RSS. Copy the date before writing the feed:
+    `entry.setPublishedDate(entry.getUpdatedDate())`.
+
 ??? question "Why does reading a feed fail with 'Invalid document'?"
 
     The document is valid XML, but not a format that ROME supports. Typical causes:

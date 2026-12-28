@@ -53,7 +53,8 @@ The following elements are often missing:
 
 - **Atom to RSS:** The description of the feed, which ROME reports with a `FeedException`, and the
   publication date of the entries. Many Atom entries only contain the date of the last change,
-  which isn't written to RSS, see [Known issues](../help/known-issues.md#atom-1-0).
+  which isn't written to RSS, see
+  [FAQ](../help/faq.md#date-missing-after-converting-atom-to-rss).
 - **RSS to Atom:** The ID and the date of the feed as well as the dates and authors of the entries.
   ROME doesn't check Atom feeds and writes an invalid feed without an error.
 
