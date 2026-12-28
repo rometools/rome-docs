@@ -17,27 +17,31 @@ be treated like [OPML 1.0](opml-1-0.md).
 - The head can contain the new element `cloud`, which allows clients to be notified about
   updates.
 
-## Notes
-
-- The element `cloud` is ignored when reading.
-
 ## Example
+
+ROME can only read the format. To write a document, use OPML 1.0 or 2.0, see
+[Known issues](../../help/known-issues.md#opml-1-1).
+
+Apart from `cloud`, the elements are the same as in [OPML 1.0](opml-1-0.md#complete).
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="1.1">
+  <!-- Required -->
   <head>
+    <!-- Optional: Opml.getTitle -->
     <title>Example outline</title>
-    <dateCreated>Mon, 05 Jan 2026 09:00:00 GMT</dateCreated>
-    <ownerName>Jane Doe</ownerName>
-    <ownerEmail>jane@example.org</ownerEmail>
-    <cloud domain="rpc.example.org" port="80" path="/RPC2" registerProcedure="notify" protocol="xml-rpc" />
+    <!-- Optional, ignored by ROME (1) -->
+    <cloud domain="rpc.example.org" port="80" path="/RPC2" registerProcedure="notify"
+           protocol="xml-rpc" />
   </head>
+  <!-- Required -->
   <body>
-    <outline text="Shopping list">
-      <outline text="Apples" />
-      <outline text="Bread" />
-    </outline>
+    <!-- Required (min. 1 outline): Opml.getOutlines -->
+    <!-- Optional attribute text: Outline.getText -->
+    <outline text="Shopping list" />
   </body>
 </opml>
 ```
+
+1.  Service that notifies clients about updates.
