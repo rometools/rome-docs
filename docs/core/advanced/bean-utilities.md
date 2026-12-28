@@ -164,7 +164,7 @@ public interface CopyFrom {
 
 - `SyndFeedImpl`, `SyndEntryImpl` and other Synd classes implement `copyFrom` with
   `CopyFromHelper`. For feeds and entries, some properties are lost. Use `clone` to copy them
-  completely, see [Known issues](../../help/known-issues.md#syndfeed-copyfrom-does-not-copy-all-properties).
+  completely, see [Known issues](../../help/known-issues.md#copyfrom-does-not-copy-all-properties).
 - Modules must implement `CopyFrom`. ROME copies (clones) every module during the conversion
   between `WireFeed` and `SyndFeed`. `ModuleImpl` does not implement `getInterface()` and
   `copyFrom()` for you. See

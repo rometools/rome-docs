@@ -71,23 +71,15 @@ Issues that only affect certain versions of a format are listed under the respec
     - **Workaround:** Write to a UTF-8 `Writer`, as shown in
       [Write feeds](../core/write-feeds.md#output-options).
 
-??? bug "SyndEntry.copyFrom does not copy all properties"
+??? bug "SyndEntry.copyFrom and SyndFeed.copyFrom do not copy all properties"
 
-    Properties such as `authors` and `updatedDate` are lost. This also affects the entries when a
-    feed is copied with `SyndFeed.copyFrom`.
+    [](){ #copyfrom-does-not-copy-all-properties style="scroll-margin-top: 6.5rem" }
 
-    - **Location:** `SyndEntryImpl.java:95-103`
-    - **Cause:** The properties are missing in the list of properties to copy.
-    - **Workaround:** Use `clone()`.
+    Entries lose properties such as `authors` and `updatedDate`, also when their feed is copied.
+    Feeds lose properties such as `authors`, `links`, `generator` and `webMaster`.
 
-??? bug "SyndFeed.copyFrom does not copy all properties"
-
-    [](){ #syndfeed-copyfrom-does-not-copy-all-properties style="scroll-margin-top: 6.5rem" }
-
-    Properties such as `authors`, `links`, `generator` and `webMaster` are lost.
-
-    - **Location:** `SyndFeedImpl.java:105-115`
-    - **Cause:** The properties are missing in the list of properties to copy.
+    - **Location:** `SyndEntryImpl.java:95-103` and `SyndFeedImpl.java:105-115`
+    - **Cause:** The properties are missing in the lists of properties to copy.
     - **Workaround:** Use `clone()`.
 
 ??? bug "URIs are not normalized"
