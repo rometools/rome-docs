@@ -1,4 +1,8 @@
-# Custom modules
+---
+icon: lucide/puzzle
+---
+
+# Create a module
 
 If ROME has no module for an extension, you can write one yourself. This page shows how
 to do it for an extension that adds the difficulty and the ingredients of a recipe to the

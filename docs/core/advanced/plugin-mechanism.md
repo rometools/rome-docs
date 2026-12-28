@@ -208,7 +208,7 @@ the built-in RSS 2.0 converter and module parsers are used for them.
 | A feed format (parsing) | `WireFeedParser` | `com.rometools.rome.io.impl.BaseWireFeedParser` |
 | A feed format (output) | `WireFeedGenerator` | `com.rometools.rome.io.impl.BaseWireFeedGenerator` |
 | Conversion to and from `SyndFeed` | `Converter` | one of the `ConverterFor*` classes in `com.rometools.rome.feed.synd.impl` |
-| A namespace (module) | `ModuleParser` and `ModuleGenerator` | none needed, see [Custom modules](../../modules/custom-modules.md) |
+| A namespace (module) | `ModuleParser` and `ModuleGenerator` | none needed, see [Create a module](../../modules/custom-modules.md) |
 
 The interfaces are small:
 

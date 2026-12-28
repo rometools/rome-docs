@@ -56,6 +56,7 @@ nav = [
   ] },
   { "Modules" = [
     "modules/index.md",
+    { "Create a module" = "modules/custom-modules.md" },
     { "Activity Streams" = "modules/activity-streams.md" },
     { "Atom Links" = "modules/atom-links.md" },
     { "Content" = "modules/content.md" },
@@ -78,7 +79,6 @@ nav = [
     { "Syndication" = "modules/syndication.md" },
     { "Threading" = "modules/threading.md" },
     { "Yahoo! Weather" = "modules/yahoo-weather.md" },
-    { "Custom modules" = "modules/custom-modules.md" },
   ] },
   { "OPML" = [
     "opml/index.md",

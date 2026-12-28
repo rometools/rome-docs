@@ -162,7 +162,7 @@ public interface CopyFrom {
 - Modules must implement `CopyFrom`. ROME copies (clones) every module during the conversion
   between `WireFeed` and `SyndFeed`. `ModuleImpl` does not implement `getInterface()` and
   `copyFrom()` for you. See
-  [Custom modules](../../modules/custom-modules.md#implementation).
+  [Create a module](../../modules/custom-modules.md#implementation).
 
 `CopyFromHelper` is configured with the interface and two maps:
 
