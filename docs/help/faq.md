@@ -135,6 +135,15 @@ icon: lucide/circle-question-mark
 
     Executable JARs of Spring Boot aren't affected, because they contain the original JARs.
 
+??? question "Can I use ROME in a GraalVM native image?"
+
+    Yes, `rome` works without further configuration. With `rome-modules` or `rome-opml`, reading
+    feeds fails with a `ClassNotFoundException`, because these JARs don't contain any
+    configuration for GraalVM.
+
+    To use them, register all classes listed in their `rome.properties` files for reflection,
+    including their constructors without parameters. The same applies to your own plugins.
+
 ??? question "Is ROME thread-safe?"
 
     Feeds aren't thread-safe. Don't change a feed while other threads are using it, but change a
