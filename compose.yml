@@ -1,0 +1,15 @@
+services:
+  docs:
+    image: zensical/zensical:0.1.8
+    environment:
+      ZENSICAL_POLL_WATCHER: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/docs
+    tmpfs:
+      # On the slow host mount, the poll watcher crashes on short-lived build files in site/
+      - /docs/site
+      # Separate cache per container, so a build does not clash with the running preview
+      - /docs/.cache
+    restart: on-failure

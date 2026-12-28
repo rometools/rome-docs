@@ -1,0 +1,5 @@
+/* Do not break names in the first column of tables in the middle of a word */
+.md-typeset td:first-child code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
