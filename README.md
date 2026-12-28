@@ -46,4 +46,4 @@ This also works while the preview is running.
 ## Deployment
 
 The site is deployed to GitHub Pages manually, by running the
-[Release workflow](https://github.com/rometools/rome-docs/actions/workflows/release.yml).
+[Deploy workflow](https://github.com/rometools/rome-docs/actions/workflows/deploy.yml).
