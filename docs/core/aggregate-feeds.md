@@ -17,7 +17,8 @@ Aggregating feeds combines [reading](read-feeds.md) several feeds and [writing](
 new feed with their entries. The feeds can have different formats, so the information under
 [Convert feeds](convert-feeds.md) also applies here.
 
-The following example combines the entries of two feeds, newest first:
+The following example downloads two feeds and combines their entries, newest first. For real-world
+applications, follow the recommendations under [Read feeds](read-feeds.md#from-web).
 
 ``` java
 import com.rometools.rome.feed.synd.SyndEntry;
@@ -27,7 +28,9 @@ import com.rometools.rome.io.SyndFeedInput;
 import com.rometools.rome.io.SyndFeedOutput;
 import com.rometools.rome.io.XmlReader;
 
-import java.io.File;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -38,12 +41,18 @@ public class AggregateFeeds {
     public static void main(String[] args) throws Exception {
         List<SyndEntry> entries = new ArrayList<>();
 
-        for (String file : Arrays.asList("feed1.xml", "feed2.xml")) {
-            try (XmlReader reader = new XmlReader(new File(file))) {
+        List<String> urls = Arrays.asList("https://example.org/feed.xml", "https://example.com/feed.xml");
+
+        for (String url : urls) {
+            URLConnection connection = new URI(url).toURL().openConnection();
+            InputStream inputStream = connection.getInputStream();
+            String contentType = connection.getContentType();
+
+            try (XmlReader reader = new XmlReader(inputStream, contentType, true, "UTF-8")) {
                 SyndFeed source = new SyndFeedInput().build(reader);
 
-                // RSS expects a URL as source of the entries
-                source.setUri(source.getLink());
+                // RSS expects the URL of the feed as source of the entries
+                source.setUri(url);
 
                 for (SyndEntry sourceEntry : source.getEntries()) {
                     // copy the entry, because it must not refer to the feed that contains it
@@ -87,8 +96,8 @@ feeds share the same objects, and a change to an entry affects both feeds.
 `setSource` specifies which feed an entry comes from. ROME writes this information as `source` in
 RSS 2.0 and Atom 1.0.
 
-- **RSS 2.0:** The title and the URI of the feed are written. Because RSS expects a URL, the example
-  sets the URI to the link of the feed.
+- **RSS 2.0:** The title and the URI of the feed are written. Because RSS expects the URL of the
+  feed, the example sets the URI to the address from which the feed was downloaded.
 - **Atom 1.0:** The metadata of the feed is written, including its ID. To keep the original ID, only
   call `setUri` if the feed has no URI.
 
