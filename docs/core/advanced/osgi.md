@@ -2,6 +2,12 @@
 
 The `rome` and `rome-modules` JARs are OSGi bundles.
 
+!!! warning "Feeds can't be read without further configuration"
+
+    Since version 2.1.2, the manifests of both bundles lack two packages, so reading a feed fails
+    with a `ClassNotFoundException`. For workarounds, see
+    [Known issues](../../help/known-issues.md#osgi-feeds-cant-be-read).
+
 ## Bundles
 
 ### `rome`
@@ -21,8 +27,13 @@ are **not** exported. Classes such as `DateParser`, `RSS20Parser` or `BaseWireFe
 therefore not available to other bundles. Plugins that extend them (see
 [Plugin mechanism](plugin-mechanism.md)) cannot be deployed as separate bundles.
 
-Your runtime needs bundles for JDOM 2 and SLF4J 2 (`slf4j-api` plus a provider, such as
-`slf4j-simple` or Logback).
+Your runtime also needs bundles for the following libraries:
+
+- **JDOM 2:** The JAR on Maven Central is not an OSGi bundle. Use a repackaged version such as
+  `org.apache.servicemix.bundles:org.apache.servicemix.bundles.jdom`.
+- **SLF4J 2:** Install `slf4j-api` and a provider, such as `slf4j-simple` or Logback. SLF4J finds
+  the provider with Java's `ServiceLoader`, which requires an additional bundle in OSGi, for
+  example [Apache Aries SPI Fly](https://aries.apache.org/documentation/modules/spi-fly.html).
 
 ### `rome-modules`
 
@@ -61,8 +72,9 @@ the plugin classes it names, are therefore invisible to ROME by default. If you
 only need the modules that ship with ROME, use `rome-modules`, which works without configuration
 (see above). For your own plugins, you have two options:
 
-1. **Embed ROME in your bundle (recommended)**, for example with `Embed-Dependency` in the Maven Bundle
-   Plugin, together with your plugins and your `rome.properties`. ROME and your plugins then share
+1. **Embed ROME in your bundle (recommended)**, together with your plugins and your
+   `rome.properties`. With the Maven Bundle Plugin, set `Embed-Dependency` to `rome,rome-utils` and
+   `Embed-Transitive` to `true`. ROME and your plugins then share
    your bundle's class loader, and other bundles that use ROME are not affected.
 2. **Set a class loader** that can see both ROME and your plugins, before ROME is used for the
    first time. A small delegating class loader works:

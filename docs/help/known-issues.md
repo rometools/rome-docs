@@ -249,6 +249,20 @@ Existing GitHub issues are only linked where they are known.
       is then not found, which leads to a `NullPointerException`.
     - **Workaround:** Remove the default namespace from the document before reading it.
 
+??? bug "OSGi: feeds can't be read"
+
+    [](){ #osgi-feeds-cant-be-read style="scroll-margin-top: 6.5rem" }
+
+    Since version 2.1.2, reading a feed with the bundles `rome` or `rome-modules` fails with a
+    `ClassNotFoundException` for `javax.xml.parsers.ParserConfigurationException`.
+
+    - **Location:** `rome/pom.xml:60` and `rome-modules/pom.xml:43`
+    - **Cause:** The packages `javax.xml.parsers` and `org.xml.sax.helpers` are missing in
+      `Import-Package`.
+    - **Workaround:** Set the framework property
+      `org.osgi.framework.bootdelegation=javax.xml.parsers,org.xml.sax.helpers`, or
+      [embed ROME](../core/advanced/osgi.md#plugins-and-class-loaders) in your own bundle.
+
 ## Modules
 
 ??? bug "FeedBurner: module is not registered"
