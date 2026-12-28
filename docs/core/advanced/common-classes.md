@@ -94,31 +94,7 @@ There are two subclasses:
 - **`com.rometools.rome.feed.rss.Channel`** represents all RSS versions. Its items are `Item` objects; further classes in the package are `Guid`, `Description`, `Content`, `Enclosure`, `Category`, `Source`, `Image`, `TextInput` and `Cloud`. The channel and its items contain the union of the elements of all RSS versions; what is actually used depends on the version.
 - **`com.rometools.rome.feed.atom.Feed`** represents Atom 0.3 and 1.0. Its entries are `Entry` objects; further classes are `Link`, `Person`, `Content`, `Category` and `Generator`.
 
-You get wire feeds from `WireFeedInput.build(...)`, from `SyndFeed.originalWireFeed()` (if the [wire feed was preserved](../read-feeds.md#format-specific-data)) or from `SyndFeed.createWireFeed()`. `WireFeedOutput` writes them as XML. Because a `Channel` can only be written as RSS and a `Feed` only as Atom, the feed type must match the class.
-
-``` java
-import com.rometools.rome.feed.rss.Channel;
-import com.rometools.rome.feed.rss.Item;
-import com.rometools.rome.io.WireFeedOutput;
-
-public class WriteWireFeed {
-
-    public static void main(String[] args) throws Exception {
-        Item item = new Item();
-        item.setTitle("Hello");
-        item.setLink("https://example.org/hello");
-
-        Channel channel = new Channel("rss_2.0");
-        channel.setTitle("Example");
-        channel.setLink("https://example.org/");
-        channel.setDescription("A feed built with the RSS model");
-        channel.getItems().add(item);
-
-        System.out.println(new WireFeedOutput().outputString(channel));
-    }
-
-}
-```
+You get wire feeds from `WireFeedInput.build(...)`, from `SyndFeed.originalWireFeed()` (if the [wire feed was preserved](../read-feeds.md#format-specific-data)) or from `SyndFeed.createWireFeed()`. `WireFeedOutput` writes them as XML. Because a `Channel` can only be written as RSS and a `Feed` only as Atom, the feed type must match the class. Examples are shown in [Write feeds](../write-feeds.md#format-specific-data).
 
 ## Converters
 
@@ -135,38 +111,10 @@ Modules represent the data of feed extensions, that is elements from additional 
 | `com.rometools.rome.feed.module.Module` | The interface of all modules. `getUri()` returns the namespace URI that identifies the module. Modules are `Cloneable`, `Serializable` and `CopyFrom`. |
 | `com.rometools.rome.feed.module.ModuleImpl` | An abstract base class for module implementations that provides `equals`, `hashCode`, `toString` and `clone`. |
 | `com.rometools.rome.feed.module.Extendable` | Implemented by everything that can carry modules: `SyndFeed`, `SyndEntry`, `SyndPerson` (and therefore the Atom `Person`), `WireFeed`, RSS `Item` and Atom `Entry`. It defines `getModules()`, `setModules(...)` and `getModule(String uri)`. |
-| `DCModule` / `DCModuleImpl` | The [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dces/) module (`http://purl.org/dc/elements/1.1/`) with `title`, `creator`, `subject`, `description`, `publisher`, `contributor`, `date`, `type`, `format`, `identifier`, `source`, `language`, `relation`, `coverage` and `rights` (each also as a list). |
-| `SyModule` / `SyModuleImpl` | The [Syndication](https://web.resource.org/rss/1.0/modules/syndication/) module (`http://purl.org/rss/1.0/modules/syndication/`) with `updatePeriod`, `updateFrequency` and `updateBase`. |
 
-To read module data, look the module up by its URI and cast it to its interface:
+`rome` contains the modules [Dublin Core](../../modules/dublin-core.md) and [Syndication](../../modules/syndication.md). How to use modules and which others are available is described in [Modules](../../modules/index.md).
 
-``` java
-import com.rometools.rome.feed.module.SyModule;
-import com.rometools.rome.feed.synd.SyndFeed;
-import com.rometools.rome.io.SyndFeedInput;
-import com.rometools.rome.io.XmlReader;
-
-import java.io.File;
-
-public class ReadModule {
-
-    public static void main(String[] args) throws Exception {
-        try (XmlReader reader = new XmlReader(new File("feed.xml"))) {
-            SyndFeed feed = new SyndFeedInput().build(reader);
-
-            SyModule sy = (SyModule) feed.getModule(SyModule.URI);
-            if (sy != null) {
-                System.out.println("Updated " + sy.getUpdateFrequency() + " times per " + sy.getUpdatePeriod());
-            }
-        }
-    }
-
-}
-```
-
-By default, the Syndication module is registered for RSS 1.0, Atom 0.3 and Atom 1.0, but not for RSS 2.0. For RSS 2.0 feeds, `feed.getModule(SyModule.URI)` returns `null`, and the elements are only available as [foreign markup](#foreign-markup), unless you [register the module](../../modules/syndication.md#registration).
-
-Modules are copied (cloned) when ROME converts between the wire feed model and the `SyndFeed` model, so data of all modules is preserved in both directions. Whether a module is written depends on the generator configuration of the target feed type. Many more modules are available in [`rome-modules`](../../modules/index.md), and you can [write your own](../../modules/custom-modules.md).
+Modules are copied (cloned) when ROME converts between the wire feed model and the `SyndFeed` model, so data of all modules is preserved in both directions. Whether a module is written depends on the generator configuration of the target feed type.
 
 ## Foreign markup
 

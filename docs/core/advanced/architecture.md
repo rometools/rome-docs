@@ -23,7 +23,7 @@ The following diagram shows the classes involved in parsing a feed. It was drawn
 
 1. Your code calls `SyndFeedInput.build(...)` to parse a feed.
 2. `SyndFeedInput` delegates to `WireFeedInput` to do the actual parsing.
-3. `WireFeedInput` parses the XML into a JDOM document (with a [securely configured](xml-security.md) SAX parser) and asks the `FeedParsers` plugin manager for the parser that can handle it. Every registered `WireFeedParser` is asked in turn whether the document is of its type (`isMyType(Document)`); the first parser that says yes is used. If no parser accepts the document, an `IllegalArgumentException` is thrown.
+3. `WireFeedInput` parses the XML into a JDOM document (with a [securely configured](xml-security.md) SAX parser) and asks the `FeedParsers` plugin manager for the [first parser that accepts it](plugin-mechanism.md#parsers-first-match-wins).
 4. The parser turns the document into a `WireFeed`: a `Channel` for RSS formats or a `Feed` for Atom formats. While doing so, it calls the registered module parsers for the feed and for each item/entry and keeps unknown elements as foreign markup. `WireFeedInput` returns the `WireFeed`.
 5. `SyndFeedInput` creates a `SyndFeedImpl` from the `WireFeed`.
 6. `SyndFeedImpl` looks up the `Converter` for the feed type of the wire feed and lets it copy the data from the format-specific model into the `SyndFeed` (`Converter.copyInto(...)`).

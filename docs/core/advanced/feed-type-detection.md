@@ -19,7 +19,7 @@ See [OPML](../../opml/index.md) for working with OPML documents.
 
 ## How the format of a document is detected
 
-`WireFeedInput` asks each registered parser, in the order in which they are declared in the `rome.properties` files, whether it can handle the document. The first parser that answers yes wins. The core parsers recognize their formats as follows:
+ROME uses the first registered parser that accepts the document, see [How plugins are selected](plugin-mechanism.md#parsers-first-match-wins). The core parsers recognize their formats as follows:
 
 | Feed type | Detection rule |
 | --- | --- |
@@ -38,7 +38,3 @@ See [OPML](../../opml/index.md) for working with OPML documents.
 `rss_2.0wNS` is a "phantom" type: the parser only exists to read RSS 2.0 documents that put their elements into a namespace. After parsing, it sets the feed type to `rss_2.0`, so such feeds are converted and generated like any other RSS 2.0 feed. It matters only for modules: by default, only the parsers for Dublin Core and, with `rome-modules`, [Media RSS](../../modules/media-rss.md) are registered for `rss_2.0wNS`. The data of all other modules is only available as [foreign markup](common-classes.md#foreign-markup). To use them for such documents, [register their parsers](plugin-mechanism.md#property-keys) for `rss_2.0wNS` as well.
 
 Documents that match none of the parsers are rejected with `IllegalArgumentException: Invalid document`. This happens, for example, for HTML pages or for RSS documents with an unknown version such as `version="3.0"`.
-
-## Adding feed types
-
-Parsers, generators and converters are plugins. You can add support for a new format, or replace the implementation of an existing one, by implementing `WireFeedParser`, `WireFeedGenerator` and `Converter` and registering them in a `rome.properties` file. `rome-opml` is a complete example of this. See [Plugin mechanism](plugin-mechanism.md).
