@@ -8,12 +8,6 @@ properties.
 You can use these helpers in your own beans, for example in a
 [custom module](../../modules/custom-modules.md).
 
-!!! warning "Not a stable API"
-
-    The classes in `com.rometools.rome.feed.impl` are implementation classes. They are not part
-    of ROME's stable public API and can change in a minor release. The package is exported in
-    OSGi, so you can use it there.
-
 ## Overview
 
 | Class | Purpose |
