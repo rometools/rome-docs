@@ -274,13 +274,6 @@ Issues that only affect certain versions of a format are listed under the respec
 
 ## Modules
 
-### Activity Streams
-
-??? bug "Module is unfinished"
-
-    The [module](../modules/activity-streams.md) can't be used, because it has neither a parser nor
-    a generator.
-
 ### Atom Links
 
 ??? bug "Other Atom elements are lost"
@@ -457,13 +450,6 @@ Issues that only affect certain versions of a format are listed under the respec
 
     `MediaModuleParser` is registered twice for RSS 2.0 feeds in `rome.properties`. This has no
     effect.
-
-### Portable Contacts
-
-??? bug "Module is unfinished"
-
-    The [module](../modules/portable-contacts.md) can't be used, because it only consists of an
-    empty interface and an empty class.
 
 ### Simple List Extensions
 
