@@ -101,7 +101,7 @@ Both extend `com.rometools.rome.feed.WireFeed`, which has the following properti
 | `feedType`      | Feed type, for example `rss_2.0`. It must match the class: `Channel` can only be written as RSS and `Feed` only as Atom. |
 | `encoding`      | Character encoding in the XML declaration |
 | `modules`       | Modules of the feed |
-| `foreignMarkup` | [Foreign markup](#foreign-markup) of the feed |
+| `foreignMarkup` | [Foreign markup](../read-feeds.md#foreign-markup) of the feed |
 | `styleSheet`    | URL of an XSL stylesheet. Not recommended for new feeds, because [browsers are removing XSLT support](https://developer.chrome.com/docs/web-platform/deprecating-xslt). |
 
 How to use wire feeds is described under [Read feeds](../read-feeds.md#format-specific-data) and
@@ -133,38 +133,3 @@ written if a generator is registered for it and the feed type.
 
 How to use modules and which ones are available is described under
 [Modules](../../modules/index.md).
-
-## Foreign markup
-
-Foreign markup consists of the elements that belong neither to the format nor to a registered
-module. ROME keeps them as JDOM elements in the property `foreignMarkup` of the feed or entry. They
-are copied when converting between a wire feed and a `SyndFeed`, and most generators write them
-again.
-
-The following example prints the foreign markup of all entries:
-
-``` java
-import com.rometools.rome.feed.synd.SyndEntry;
-import com.rometools.rome.feed.synd.SyndFeed;
-import com.rometools.rome.io.SyndFeedInput;
-import com.rometools.rome.io.XmlReader;
-import org.jdom2.Element;
-
-import java.io.File;
-
-public class ReadForeignMarkup {
-
-    public static void main(String[] args) throws Exception {
-        try (XmlReader reader = new XmlReader(new File("feed.xml"))) {
-            SyndFeed feed = new SyndFeedInput().build(reader);
-
-            for (SyndEntry entry : feed.getEntries()) {
-                for (Element element : entry.getForeignMarkup()) {
-                    System.out.println(element.getNamespaceURI() + " " + element.getName() + ": " + element.getText());
-                }
-            }
-        }
-    }
-
-}
-```

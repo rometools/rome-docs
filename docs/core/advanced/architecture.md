@@ -39,7 +39,7 @@ ROME 0.4. The package names (`com.sun.syndication`) have changed since then, and
    `FeedParsers`.
 4. The parser creates a `Channel` or a `Feed` from the document. It calls the registered module
    parsers for the feed and each entry and keeps unknown elements as
-   [foreign markup](common-classes.md#foreign-markup).
+   [foreign markup](../read-feeds.md#foreign-markup).
 5. `SyndFeedInput` creates a `SyndFeedImpl` from the wire feed.
 6. `SyndFeedImpl` gets the converter for the feed type, which copies the data to the `SyndFeed` with
    `Converter.copyInto`.

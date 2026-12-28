@@ -30,7 +30,7 @@ module, separate the classes in `rome.properties` with spaces.
 ## Unsupported extensions
 
 If ROME has no module for an extension, its elements are only available as XML, see
-[Foreign markup](../core/advanced/common-classes.md#foreign-markup). To read and write them
+[Foreign markup](../core/read-feeds.md#foreign-markup). To read and write them
 with your own classes, create a [custom module](custom-modules.md).
 
 ## Available modules

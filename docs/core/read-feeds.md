@@ -274,6 +274,39 @@ RSS feeds and a `Feed` for Atom feeds.
     }
     ```
 
+## Foreign markup
+
+Feeds can contain elements of extensions for which ROME has no [module](../modules/index.md). They
+are available as JDOM elements with `getForeignMarkup` of the feed or entry:
+
+``` java
+import com.rometools.rome.feed.synd.SyndEntry;
+import com.rometools.rome.feed.synd.SyndFeed;
+import com.rometools.rome.io.SyndFeedInput;
+import com.rometools.rome.io.XmlReader;
+import org.jdom2.Element;
+
+import java.io.File;
+
+public class ReadForeignMarkup {
+
+    public static void main(String[] args) throws Exception {
+        try (XmlReader reader = new XmlReader(new File("feed.xml"))) {
+            SyndFeed feed = new SyndFeedInput().build(reader);
+
+            for (SyndEntry entry : feed.getEntries()) {
+                for (Element element : entry.getForeignMarkup()) {
+                    System.out.println(element.getQualifiedName() + ": " + element.getText());
+                }
+            }
+        }
+    }
+
+}
+```
+
+When the feed is converted or written, most of these elements are preserved.
+
 ## Input options
 
 `SyndFeedInput` and `WireFeedInput` can be configured with constructor parameters and methods.
