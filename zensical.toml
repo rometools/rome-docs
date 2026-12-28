@@ -1,18 +1,152 @@
 [project]
-site_url = "https://www.example.com/"
-site_name = "Documentation"
+site_url = "https://rometools.github.io/rome-docs/"
+site_name = "ROME"
 # site_description = "Your project description"
 # site_author = "Your name"
 
-# copyright = "Copyright &copy; 2026 Your name"
+copyright = "ROME is licensed under the Apache License 2.0"
 
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
+repo_url = "https://github.com/rometools/rome"
+repo_name = "rometools/rome"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Home" = "index.md" },
+  { "Core" = [
+    "core/index.md",
+    { "Installation" = "core/installation.md" },
+    { "Read feeds" = "core/read-feeds.md" },
+    { "Write feeds" = "core/write-feeds.md" },
+    { "Convert feeds" = "core/convert-feeds.md" },
+    { "Aggregate feeds" = "core/aggregate-feeds.md" },
+    { "Feed formats" = [
+      "core/feed-formats/index.md",
+      { "RSS 0.90" = "core/feed-formats/rss-0-90.md" },
+      { "RSS 0.91" = "core/feed-formats/rss-0-91.md" },
+      { "RSS 0.92" = "core/feed-formats/rss-0-92.md" },
+      { "RSS 0.93" = "core/feed-formats/rss-0-93.md" },
+      { "RSS 0.94" = "core/feed-formats/rss-0-94.md" },
+      { "RSS 1.0" = "core/feed-formats/rss-1-0.md" },
+      { "RSS 2.0" = "core/feed-formats/rss-2-0.md" },
+      { "Atom 0.3" = "core/feed-formats/atom-0-3.md" },
+      { "Atom 1.0" = "core/feed-formats/atom-1-0.md" },
+    ] },
+    { "Advanced" = [
+      "core/advanced/index.md",
+      { "Architecture" = "core/advanced/architecture.md" },
+      { "Bean utilities" = "core/advanced/bean-utilities.md" },
+      { "Common classes" = "core/advanced/common-classes.md" },
+      { "Date handling" = "core/advanced/date-handling.md" },
+      { "Encoding detection" = "core/advanced/encoding-detection.md" },
+      { "Feed type detection" = "core/advanced/feed-type-detection.md" },
+      { "OSGi" = "core/advanced/osgi.md" },
+      { "Plugin mechanism" = "core/advanced/plugin-mechanism.md" },
+      { "URI mapping" = "core/advanced/uri-mapping.md" },
+      { "XML security" = "core/advanced/xml-security.md" },
+    ] },
+  ] },
+  { "Modules" = [
+    "modules/index.md",
+    { "Activity Streams" = "modules/activity-streams.md" },
+    { "Atom Links" = "modules/atom-links.md" },
+    { "Content" = "modules/content.md" },
+    { "Creative Commons" = "modules/creative-commons.md" },
+    { "Dublin Core" = "modules/dublin-core.md" },
+    { "FeedBurner" = "modules/feedburner.md" },
+    { "FeedPress" = "modules/feedpress.md" },
+    { "fyyd" = "modules/fyyd.md" },
+    { "GeoRSS" = "modules/georss.md" },
+    { "Google Base" = "modules/google-base.md" },
+    { "iPhoto Photocasting" = "modules/iphoto-photocasting.md" },
+    { "iTunes Podcasting" = "modules/itunes-podcasting.md" },
+    { "Media RSS" = "modules/media-rss.md" },
+    { "OpenSearch" = "modules/opensearch.md" },
+    { "Podlove Simple Chapters" = "modules/podlove-simple-chapters.md" },
+    { "Portable Contacts" = "modules/portable-contacts.md" },
+    { "Simple List Extensions" = "modules/simple-list-extensions.md" },
+    { "Simple Sharing Extensions" = "modules/simple-sharing-extensions.md" },
+    { "Slash" = "modules/slash.md" },
+    { "Syndication" = "modules/syndication.md" },
+    { "Threading" = "modules/threading.md" },
+    { "Yahoo! Weather" = "modules/yahoo-weather.md" },
+    { "Custom modules" = "modules/custom-modules.md" },
+  ] },
+  { "OPML" = [
+    "opml/index.md",
+    { "Installation" = "opml/installation.md" },
+    { "Read OPML" = "opml/read-opml.md" },
+    { "Write OPML" = "opml/write-opml.md" },
+    { "Convert OPML" = "opml/convert-opml.md" },
+    { "OPML formats" = [
+      "opml/formats/index.md",
+      { "OPML 1.0" = "opml/formats/opml-1-0.md" },
+      { "OPML 1.1" = "opml/formats/opml-1-1.md" },
+      { "OPML 2.0" = "opml/formats/opml-2-0.md" },
+    ] },
+  ] },
+  { "Releases" = [
+    { "Upgrade guides" = [
+      "releases/upgrade-guides/index.md",
+      "releases/upgrade-guides/upgrade-to-1-5.md",
+      "releases/upgrade-guides/upgrade-to-2-x.md",
+    ] },
+    { "Release notes" = [
+      "releases/release-notes/index.md",
+      { "2.x" = [
+        { "2.2.0" = "releases/release-notes/2-2-0.md" },
+        { "2.1.2" = "releases/release-notes/2-1-2.md" },
+        { "2.1.1" = "releases/release-notes/2-1-1.md" },
+        { "2.1.0" = "releases/release-notes/2-1-0.md" },
+        { "2.0.0" = "releases/release-notes/2-0-0.md" },
+      ] },
+      { "1.x" = [
+        { "1.19.0" = "releases/release-notes/1-19-0.md" },
+        { "1.18.0" = "releases/release-notes/1-18-0.md" },
+        { "1.17.0" = "releases/release-notes/1-17-0.md" },
+        { "1.16.0" = "releases/release-notes/1-16-0.md" },
+        { "1.15.0" = "releases/release-notes/1-15-0.md" },
+        { "1.14.1" = "releases/release-notes/1-14-1.md" },
+        { "1.14.0" = "releases/release-notes/1-14-0.md" },
+        { "1.13.1" = "releases/release-notes/1-13-1.md" },
+        { "1.13.0" = "releases/release-notes/1-13-0.md" },
+        { "1.12.2" = "releases/release-notes/1-12-2.md" },
+        { "1.12.1" = "releases/release-notes/1-12-1.md" },
+        { "1.12.0" = "releases/release-notes/1-12-0.md" },
+        { "1.11.1" = "releases/release-notes/1-11-1.md" },
+        { "1.11.0" = "releases/release-notes/1-11-0.md" },
+        { "1.10.0" = "releases/release-notes/1-10-0.md" },
+        { "1.9.0" = "releases/release-notes/1-9-0.md" },
+        { "1.8.1" = "releases/release-notes/1-8-1.md" },
+        { "1.8.0" = "releases/release-notes/1-8-0.md" },
+        { "1.7.4" = "releases/release-notes/1-7-4.md" },
+        { "1.7.3" = "releases/release-notes/1-7-3.md" },
+        { "1.7.2" = "releases/release-notes/1-7-2.md" },
+        { "1.7.1" = "releases/release-notes/1-7-1.md" },
+        { "1.7.0" = "releases/release-notes/1-7-0.md" },
+        { "1.6.1" = "releases/release-notes/1-6-1.md" },
+        { "1.6.0" = "releases/release-notes/1-6-0.md" },
+        { "1.5.1" = "releases/release-notes/1-5-1.md" },
+        { "1.5.0" = "releases/release-notes/1-5-0.md" },
+        { "1.0" = "releases/release-notes/1-0.md" },
+        { "1.0 RC2" = "releases/release-notes/1-0-rc2.md" },
+        { "1.0 RC1" = "releases/release-notes/1-0-rc1.md" },
+      ] },
+      { "0.x" = [
+        { "0.9" = "releases/release-notes/0-9.md" },
+        { "0.8" = "releases/release-notes/0-8.md" },
+        { "0.7" = "releases/release-notes/0-7.md" },
+        { "0.6" = "releases/release-notes/0-6.md" },
+        { "0.5" = "releases/release-notes/0-5.md" },
+        { "0.4" = "releases/release-notes/0-4.md" },
+        { "0.3" = "releases/release-notes/0-3.md" },
+        { "0.2" = "releases/release-notes/0-2.md" },
+        { "0.1" = "releases/release-notes/0-1.md" },
+      ] },
+    ] },
+  ] },
+  { "FAQ" = "help/faq.md" },
+  { "Known issues" = "help/known-issues.md" },
+  { "History" = "history.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
@@ -21,7 +155,7 @@ nav = [
 [project.theme]
 # variant = "classic"
 # custom_dir = "overrides"
-# favicon = "images/favicon.png"
+favicon = "assets/images/romelogo.png"
 language = "en"
 features = [
   "announce.dismiss",
@@ -42,8 +176,8 @@ features = [
   # "navigation.instant.progress",
   "navigation.path",
   # "navigation.prune",
-  "navigation.sections",
-  # "navigation.tabs",
+  # "navigation.sections",
+  "navigation.tabs",
   # "navigation.tabs.sticky",
   "navigation.top",
   "navigation.tracking",
@@ -52,9 +186,10 @@ features = [
   # "toc.integrate",
 ]
 
-# logo = "assets/logo.png"
+logo = "assets/images/romelogo.png"
 
-# [project.theme.icon]
+[project.theme.icon]
+repo = "fontawesome/brands/github"
 # logo = "lucide/smile"
 
 # [project.theme.font]
@@ -116,3 +251,12 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+# ----------------------------------------------------------------------------
+# Variables, usable in pages as {{ rome_version }}
+# ----------------------------------------------------------------------------
+[project.plugins.macros]
+include_dir = "includes"
+
+[project.extra]
+rome_version = "2.2.0"
