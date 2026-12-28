@@ -5,8 +5,13 @@ icon: lucide/house
 # ROME
 
 **ROME** (<strong>R</strong>SS and At<strong>om</strong> utiliti<strong>e</strong>s) is a
-Java library for RSS and Atom feeds. It automatically handles many known errors in
-feeds and supports all common versions of both formats:
+Java library for RSS and Atom feeds. Use it to [read](core/read-feeds.md),
+[write](core/write-feeds.md), [convert](core/convert-feeds.md) and
+[aggregate](core/aggregate-feeds.md) feeds. Many common errors in feeds are corrected
+automatically. ROME also supports [extensions](modules/index.md) of the formats and
+[OPML](opml/index.md) for lists of feeds.
+
+The following versions of RSS and Atom are supported:
 
 - **RSS** 0.90, 0.91 Netscape, 0.91 UserLand, 0.92, 0.93, 0.94, 1.0 and 2.0
 - **Atom** 0.3 and 1.0

@@ -1,7 +1,7 @@
 [project]
 site_url = "https://rometools.github.io/rome-docs/"
 site_name = "ROME"
-# site_description = "Your project description"
+site_description = "ROME is an open-source Java library for reading, writing and converting RSS and Atom feeds."
 # site_author = "Your name"
 
 copyright = "ROME is licensed under the Apache License 2.0"
