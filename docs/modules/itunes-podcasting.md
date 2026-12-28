@@ -29,6 +29,9 @@ podcasts and a podcast directory.
 
 ## Example
 
+The written feed contains all elements that Apple Podcasts requires, see
+[A Podcaster's Guide to RSS](https://help.apple.com/itc/podcasts_connect/#/itcb54353390).
+
 === "Read"
 
     ``` java
@@ -79,6 +82,7 @@ podcasts and a podcast directory.
     import com.rometools.modules.itunes.EntryInformationImpl;
     import com.rometools.modules.itunes.FeedInformation;
     import com.rometools.modules.itunes.FeedInformationImpl;
+    import com.rometools.modules.itunes.types.Category;
     import com.rometools.modules.itunes.types.Duration;
     import com.rometools.rome.feed.synd.SyndEnclosure;
     import com.rometools.rome.feed.synd.SyndEnclosureImpl;
@@ -120,12 +124,17 @@ podcasts and a podcast directory.
             podcast.setAuthor("Jane Doe");
             podcast.setOwnerName("Jane Doe");
             podcast.setOwnerEmailAddress("jane@example.org");
+            // JPEG or PNG, 1400 x 1400 to 3000 x 3000 pixels
+            podcast.setImageUri("https://example.org/podcast.png");
+            podcast.setCategories(Collections.singletonList(new Category("Technology")));
+            podcast.setExplicit(false);
 
             SyndFeed feed = new SyndFeedImpl();
             feed.setFeedType("rss_2.0");
             feed.setTitle("Example podcast");
             feed.setLink("https://example.org/");
             feed.setDescription("A podcast from example.org");
+            feed.setLanguage("en");
             feed.setEntries(Collections.singletonList(entry));
             feed.getModules().add(podcast);
 
@@ -146,11 +155,15 @@ podcasts and a podcast directory.
         <title>Example podcast</title>
         <link>https://example.org/</link>
         <description>A podcast from example.org</description>
+        <language>en</language>
         <itunes:owner>
           <itunes:email>jane@example.org</itunes:email>
           <itunes:name>Jane Doe</itunes:name>
         </itunes:owner>
+        <itunes:category text="Technology" />
         <itunes:author>Jane Doe</itunes:author>
+        <itunes:explicit>false</itunes:explicit>
+        <itunes:image href="https://example.org/podcast.png" />
         <item>
           <title>First episode</title>
           <link>https://example.org/episode-1</link>
