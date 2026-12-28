@@ -95,17 +95,17 @@ content. It was replaced by Google Merchant Center in 2010.
             product.setPrice(new FloatUnit(19.99f, "EUR"));
 
             SyndEntry entry = new SyndEntryImpl();
-            entry.setUri("https://example.org/first-post");
-            entry.setTitle("First post");
-            entry.setLink("https://example.org/first-post");
+            entry.setUri("https://example.org/t-shirt");
+            entry.setTitle("T-shirt");
+            entry.setLink("https://example.org/t-shirt");
             entry.setPublishedDate(new Date());
             entry.getModules().add(product);
 
             SyndFeed feed = new SyndFeedImpl();
             feed.setFeedType("rss_2.0");
-            feed.setTitle("Example feed");
+            feed.setTitle("Example shop");
             feed.setLink("https://example.org/");
-            feed.setDescription("News from example.org");
+            feed.setDescription("Products from example.org");
             feed.setPublishedDate(new Date());
             feed.setEntries(Collections.singletonList(entry));
 
@@ -123,15 +123,15 @@ content. It was replaced by Google Merchant Center in 2010.
     <?xml version="1.0" encoding="UTF-8"?>
     <rss xmlns:g-core="http://base.google.com/ns/1.0" version="2.0">
       <channel>
-        <title>Example feed</title>
+        <title>Example shop</title>
         <link>https://example.org/</link>
-        <description>News from example.org</description>
+        <description>Products from example.org</description>
         <pubDate>Mon, 05 Jan 2026 09:00:00 GMT</pubDate>
         <item>
-          <title>First post</title>
-          <link>https://example.org/first-post</link>
+          <title>T-shirt</title>
+          <link>https://example.org/t-shirt</link>
           <pubDate>Mon, 05 Jan 2026 09:00:00 GMT</pubDate>
-          <guid isPermaLink="false">https://example.org/first-post</guid>
+          <guid isPermaLink="false">https://example.org/t-shirt</guid>
           <g-core:price>19.99 EUR</g-core:price>
           <g-core:brand>Example Brand</g-core:brand>
           <g-core:condition>new</g-core:condition>
@@ -200,15 +200,15 @@ their own namespace `http://base.google.com/cns/1.0`.
     public class WriteCustomTags {
 
         public static void main(String[] args) throws Exception {
-            CustomTag color = new CustomTagImpl("color", "red");
+            CustomTag material = new CustomTagImpl("material", "cotton");
 
             CustomTags customTags = new CustomTagsImpl();
-            customTags.setValues(Collections.singletonList(color));
+            customTags.setValues(Collections.singletonList(material));
 
             SyndEntry entry = new SyndEntryImpl();
-            entry.setUri("https://example.org/first-post");
-            entry.setTitle("First post");
-            entry.setLink("https://example.org/first-post");
+            entry.setUri("https://example.org/t-shirt");
+            entry.setTitle("T-shirt");
+            entry.setLink("https://example.org/t-shirt");
             entry.setAuthor("Jane Doe");
             entry.setPublishedDate(new Date());
             entry.getModules().add(customTags);
@@ -217,9 +217,9 @@ their own namespace `http://base.google.com/cns/1.0`.
             // ROME does not read custom tags in RSS 2.0
             feed.setFeedType("atom_1.0");
             feed.setUri("https://example.org/");
-            feed.setTitle("Example feed");
+            feed.setTitle("Example shop");
             feed.setLink("https://example.org/");
-            feed.setDescription("News from example.org");
+            feed.setDescription("Products from example.org");
             feed.setPublishedDate(new Date());
             feed.setEntries(Collections.singletonList(entry));
 
