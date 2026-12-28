@@ -132,9 +132,6 @@ was originally designed for RDF documents.
     </rss>
     ```
 
-`GeoRSSUtils.getGeoRSS` returns the location regardless of the encoding used in the
-feed.
-
 !!! note "Lines and areas"
 
     `getPosition` only returns a value for points. For lines and areas, it returns `null`. Use

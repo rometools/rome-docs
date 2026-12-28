@@ -142,5 +142,3 @@ rss_2.0.feed.ModuleGenerator.classes=com.rometools.rome.io.impl.SyModuleGenerato
       </entry>
     </feed>
     ```
-
-In this example, the feed is updated twice a day.
