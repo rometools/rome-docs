@@ -15,6 +15,7 @@ read, write or convert feeds.
 | [Date handling](date-handling.md)             | How dates are read, written and mapped between formats        |
 | [Encoding detection](encoding-detection.md)   | How `XmlReader` detects the character encoding                |
 | [Feed type detection](feed-type-detection.md) | How ROME detects the format of a feed                         |
+| [Java modules](java-modules.md)               | Use ROME in applications with a `module-info.java`            |
 | [OSGi](osgi.md)                               | Use ROME in OSGi containers                                   |
 | [Plugin mechanism](plugin-mechanism.md)       | Add or replace parsers, generators and converters             |
 | [URI mapping](uri-mapping.md)                 | How the identifiers of feeds and entries are mapped           |

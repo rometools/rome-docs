@@ -262,6 +262,8 @@ generator handle nested elements. The SSE module in `rome-modules` uses this.
 ### Rules for plugin classes
 
 - A plugin class must be public and have a public no-argument constructor.
+- If your application is a Java module, it must open or export the package of the plugin class, see
+  [Java modules](java-modules.md#custom-plugins).
 - ROME creates each plugin once per property key and class loader (see
   [When plugins are loaded](#when-plugins-are-loaded)) and shares the instance across threads. Do
   not keep per-feed state in fields.

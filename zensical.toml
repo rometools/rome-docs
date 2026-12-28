@@ -39,6 +39,7 @@ nav = [
       { "Date handling" = "core/advanced/date-handling.md" },
       { "Encoding detection" = "core/advanced/encoding-detection.md" },
       { "Feed type detection" = "core/advanced/feed-type-detection.md" },
+      { "Java modules" = "core/advanced/java-modules.md" },
       { "OSGi" = "core/advanced/osgi.md" },
       { "Plugin mechanism" = "core/advanced/plugin-mechanism.md" },
       { "URI mapping" = "core/advanced/uri-mapping.md" },

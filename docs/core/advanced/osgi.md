@@ -57,14 +57,14 @@ ROME looks for `rome.properties` files and plugin classes through a single class
 loader of the bundle that contains ROME.
 
 In OSGi, every bundle has its own class loader. A `rome.properties` file in your bundle, and
-the plugin classes it names, are therefore invisible to ROME by default. You have three options:
+the plugin classes it names, are therefore invisible to ROME by default. If you
+only need the modules that ship with ROME, use `rome-modules`, which works without configuration
+(see above). For your own plugins, you have two options:
 
-1. **Use `rome-modules`** if you only need the modules that ship with ROME. It works without
-   configuration (see above).
-2. **Embed ROME in your bundle** (for example with `Embed-Dependency` in the Maven Bundle Plugin),
-   together with your plugins and your `rome.properties`. ROME and your plugins then share your
-   bundle's class loader.
-3. **Set a class loader** that can see both ROME and your plugins, before ROME is used for the
+1. **Embed ROME in your bundle (recommended)**, for example with `Embed-Dependency` in the Maven Bundle
+   Plugin, together with your plugins and your `rome.properties`. ROME and your plugins then share
+   your bundle's class loader, and other bundles that use ROME are not affected.
+2. **Set a class loader** that can see both ROME and your plugins, before ROME is used for the
    first time. A small delegating class loader works:
 
 ``` java
@@ -129,28 +129,3 @@ java -Drome.pluginmanager.useloadclass=true ...
 ```
 
 In Apache Karaf, for example, add the property to `etc/system.properties`.
-
-## Java modules (JPMS)
-
-ROME's JARs are not full Java modules (they have no `module-info.class`), but they declare
-automatic module names:
-
-| Artifact | `Automatic-Module-Name` |
-| --- | --- |
-| `rome` | `com.rometools.rome` |
-| `rome-modules` | `com.rometools.rome.modules` |
-| `rome-opml` | `com.rometools.rome.opml` |
-| `rome-utils` | `com.rometools.rome.utils` |
-
-If your application is a Java module (Java 9 or higher), add the modules you use to its descriptor:
-
-``` java title="module-info.java"
-module org.example.app {
-    requires com.rometools.rome;
-}
-```
-
-Automatic modules can read all other modules and see the class path, so ROME finds the
-`rome.properties` files of other JARs on the class path or module path. Put your own
-`rome.properties` at the root of your JAR. Resources at the root of a named module are not
-encapsulated, so ROME can read them.
