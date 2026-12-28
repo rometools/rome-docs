@@ -52,8 +52,8 @@ The resulting two-level design – the format-specific *WireFeed* beans and the 
 | 2006 | Proposals for a backwards-incompatible ROME 2 are discussed but never implemented. ROME 2.0.0 from 2023 is unrelated to them. |
 | 2007 | Propono (Atom Publishing Protocol), developed by Dave Johnson, is published, versions 0.4 to 0.6. |
 | 2008 – 2009 | ROME 1.0 RC1, RC2 and finally **ROME 1.0** (March 2009), published by Nick Lothian. |
-| 2011 | java.net shuts down its old infrastructure; the project moves to rometools on JIRA Studio (`rometools.jira.com`), with its own issue tracker, wiki and Subversion repository. About 40 wiki pages are migrated in August. New subproject releases use the group ID `org.rometools`. Robert Cooper moves the code to the new repository, unifies the extension modules and develops Certiorem. The unreleased core code now requires Java 5 and partly uses generics. |
-| 2013 | Patrick Gotthard moves the source code and the issues to GitHub in September ([rometools](https://github.com/rometools) organisation) and revives the project. Martin Kurz converts the wiki content to a Maven site based on APT, later Markdown. In October, Patrick Gotthard extends the incomplete use of generics to most of the code ([#172](https://github.com/rometools/rome/pull/172)) and moves ROME to JDOM 2. From then on, Patrick Gotthard and Martin Kurz are the most active developers. |
+| 2011 | After java.net has migrated its projects to a new infrastructure in late 2010, ROME moves to rometools on JIRA Studio (`rometools.jira.com`), with its own issue tracker, wiki and Subversion repository. Martin Kurz migrates more than 100 wiki pages in August. New subproject releases use the group ID `org.rometools`. Robert Cooper moves the code to the new repository, unifies the extension modules and develops Certiorem. The unreleased core code now requires Java 5 and partly uses generics. |
+| 2013 | Patrick Gotthard moves the source code and the issues to GitHub in September ([rometools](https://github.com/rometools) organisation) and revives the project. Martin Kurz converts the wiki content to a Maven site based on APT. In October, Patrick Gotthard extends the incomplete use of generics to most of the code ([#172](https://github.com/rometools/rome/pull/172)) and moves ROME to JDOM 2. From then on, Patrick Gotthard and Martin Kurz are the most active developers. |
 | 2014 | **ROME 1.5.0** (June 2014), the first release under the group ID `com.rometools`, renames all packages from `com.sun.syndication.*` / `org.rometools.*` to `com.rometools.*`. It uses generics and requires **Java 6**. See [Upgrading to 1.5+](releases/upgrade-guides/upgrade-to-1-5.md). |
 | 2015 – 2020 | Patrick Gotthard and Misha Onoprienko maintain ROME together. Since then, Patrick Gotthard has been the main developer. |
 | 2016 | **ROME 1.6.0** merges the separate repositories (core, modules, OPML, Fetcher, Propono and Certiorem) into one multi-module repository; Fetcher is deprecated. |
@@ -75,7 +75,7 @@ the minimum Java versions, see [Upgrading to 1.5+](releases/upgrade-guides/upgra
 | Nick Lothian | [nlothian](https://github.com/nlothian) | 2004 – 2009 | Fetcher, release of ROME 1.0 |
 | Dave Johnson | [snoopdave](https://github.com/snoopdave) | 2005 – 2021 | Atom 1.0, Propono |
 | Robert Cooper | [kebernet](https://github.com/kebernet) | 2005 – 2011 | Extension modules, Certiorem |
-| Martin Kurz | [imk](https://github.com/imk) | 2013 – 2017 | Maven site, generics |
+| Martin Kurz | [imk](https://github.com/imk) | 2011 – 2017 | Wiki migration, Maven site, generics |
 | Patrick Gotthard | [PatrickGotthard](https://github.com/PatrickGotthard) | since 2013 | Move to GitHub, generics, maintainer |
 | Misha Onoprienko | [mishako](https://github.com/mishako) | 2015 – 2020 | Maintainer |
 
@@ -94,5 +94,6 @@ following contributors were members of the project or had at least two pull requ
 | Farrukh Najmi | [farrukhnajmi](https://github.com/farrukhnajmi) | 2013 | Certiorem: delta feeds, synchronous requests |
 | Jani Halinen | [janih](https://github.com/janih) | 2014 – 2016 | Fetcher timeouts and retry handler |
 | Dmitrii Rygalov | [mityi](https://github.com/mityi) | 2014 – 2015 | Atom links in RSS, RSS images |
+| Glen Mazza | [gmazza](https://github.com/gmazza) | 2014 | Dependency updates in Propono |
 
 All contributors are listed on [GitHub](https://github.com/rometools/rome/graphs/contributors).
