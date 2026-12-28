@@ -1,17 +1,17 @@
 # FeedPress
 
 The FeedPress module contains settings for feeds that are hosted by
-[FeedPress](https://feed.press/), for example the ID of the newsletter or podcast.
+[FeedPress](https://feedpress.com), for example the ID of the newsletter or podcast.
 
 FeedPress is a service for hosting and analyzing feeds. Its namespace has been
 documented since 2014.
 
 ## Overview
 
-| Property      | Value |
-| ------------- | ----- |
-| Namespace     | `https://feed.press/xmlns` |
-| Package       | `com.rometools.modules.feedpress.modules` |
+| Property      | Value                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Namespace     | `https://feed.press/xmlns`                                                                         |
+| Package       | `com.rometools.modules.feedpress.modules`                                                          |
 | Specification | [FeedPress XML Namespace](https://web.archive.org/web/20211230060838/https://feedpress.com/xmlns/) |
 
 ## Feed formats
