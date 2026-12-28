@@ -1,6 +1,6 @@
 # Common classes
 
-This page describes the central classes and interfaces of ROME: the format-independent `Synd*` model, the format-specific wire feed model, the converters that connect them and the module classes that carry extension data.
+This page describes the central classes and interfaces of ROME: the format-independent `Synd*` model, the format-specific wire feed model, the converters that connect them and the module classes that carry extension data. How they work together when a feed is read or written is described in [Architecture](architecture.md).
 
 ## Packages
 
@@ -77,6 +77,8 @@ When a bean is cloned, the convenience properties are skipped because they are c
 
 ## The wire feed model
 
+The wire feed model stays close to the XML of the formats. Use it only when you need format-specific details that the `Synd*` model cannot represent.
+
 `com.rometools.rome.feed.WireFeed` is the abstract base class of the format-specific models. It holds what all formats have in common:
 
 | Property | Description |
@@ -120,7 +122,7 @@ public class WriteWireFeed {
 
 ## Converters
 
-A converter (`com.rometools.rome.feed.synd.Converter`) translates between one wire feed type and the `SyndFeed` model. ROME has a converter for each feed type (`ConverterForRSS090` … `ConverterForRSS20`, `ConverterForAtom03`, `ConverterForAtom10` in `com.rometools.rome.feed.synd.impl`). `SyndFeedImpl` uses them when it is created from a wire feed and in `createWireFeed()`.
+A converter (`com.rometools.rome.feed.synd.Converter`) translates between one wire feed type and the `SyndFeed` model. ROME has a converter for each feed type (`ConverterForRSS090` … `ConverterForRSS20`, `ConverterForAtom03`, `ConverterForAtom10` in `com.rometools.rome.feed.synd.impl`).
 
 Converters are plugins and can be replaced. The interface is shown in [Writing plugins](plugin-mechanism.md#writing-plugins). How specific data is mapped is described in [Date handling](date-handling.md) and [URI mapping](uri-mapping.md).
 

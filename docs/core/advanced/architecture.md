@@ -4,9 +4,7 @@ You do not need to know ROME's internals to read and write feeds. But if you wan
 
 ## Two object models
 
-ROME is built around an idealized, format-independent model of a syndication feed: the **`SyndFeed`** (package `com.rometools.rome.feed.synd`). ROME can parse any supported RSS or Atom flavour into this model and generate any of these formats from it. This was the original motivation for the project: *"given a URL, get back a feed object independent of the underlying format, and serialize the feed object to the format I want."*
-
-Internally, ROME also has an object model for each family of concrete formats, the so-called **wire feeds**: `Channel` for RSS and `Feed` for Atom. They stay close to the XML of the respective formats. [Common classes](common-classes.md) describes both models in detail.
+ROME has a format-independent model, the `SyndFeed`, and format-specific models, the so-called **wire feeds**: `Channel` for RSS and `Feed` for Atom. [Common classes](common-classes.md) describes them in detail.
 
 For each format there is a **parser** that turns XML into a wire feed and a **generator** that turns a wire feed into XML. **Converters** translate between the wire feed models and the `SyndFeed` model.
 
@@ -44,7 +42,3 @@ Generating a feed runs the same steps in the opposite direction:
 ## Plugins everywhere
 
 Parsers, generators, converters, module parsers and module generators are all **plugins**. They are declared in `rome.properties` files and loaded by plugin managers (`FeedParsers`, `FeedGenerators`, `Converters`, `ModuleParsers`, `ModuleGenerators`). You can add or replace plugins without changing ROME, see [Plugin mechanism](plugin-mechanism.md).
-
-## Which API should you use?
-
-For day-to-day work, use the format-independent **`Synd*` classes**. Use the **wire feed model** only when you need format-specific details that the `Synd*` model cannot represent. See [Packages](common-classes.md#packages) for an overview of all packages.
